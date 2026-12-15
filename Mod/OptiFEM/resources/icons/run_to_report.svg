@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="OptiFEM run_to_report">
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#1b4d2a" stroke="#0b1622" stroke-width="2"/>
+  <path d="M10 18 L26 30 L10 42 Z" fill="#9cffb0" stroke="#9cffb0" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M24 30 L34 30" stroke="#9cffb0" stroke-width="3" stroke-linecap="round"/>
+  <rect x="34" y="14" width="22" height="32" rx="3" fill="#ffffff" stroke="#0b1622" stroke-width="1.5"/>
+  <path d="M38 22 H52 M38 28 H52 M38 34 H48" stroke="#1b4d2a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M14 52 H50" stroke="#9cffb0" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+</svg>

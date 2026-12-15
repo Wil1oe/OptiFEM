@@ -1,0 +1,3 @@
+# optifem-units: stress=MPa density=kg/m3
+name,E,nu,density,yield
+Steel,210000,0.3,7850,250

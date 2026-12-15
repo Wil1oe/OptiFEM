@@ -1,0 +1,39 @@
+{
+ "payload": {
+  "alive": false,
+  "disk_free": 14593523712,
+  "done": 1,
+  "elapsed_s": 0.0,
+  "eta_s": null,
+  "failed": 0,
+  "pending": 0,
+  "pid": null,
+  "progress_age_s": 0.0,
+  "running": 0,
+  "skipped": 0,
+  "stage": "campaign",
+  "stage_token": "a97da18ca98548f69972c242315456c0",
+  "state": "stopped",
+  "stores": [
+   {
+    "counts": {
+     "done": 1,
+     "failed": 0,
+     "pending": 0,
+     "running": 0,
+     "skipped": 0,
+     "total": 1
+    },
+    "mesh": "4 mm, order 1",
+    "other_rows": 0,
+    "progress": true,
+    "store": ".",
+    "this_run_total": 1,
+    "token": "a97da18ca98548f69972c242315456c0"
+   }
+  ],
+  "total": 1,
+  "workdir": "{run_dir}"
+ },
+ "source": "operator pilot-20261113-162042-0acb after the operator's Stop: real --status of a copy"
+}

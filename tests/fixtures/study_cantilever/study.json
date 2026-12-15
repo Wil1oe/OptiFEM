@@ -1,0 +1,123 @@
+{
+  "schema": "optifem/study/v1",
+  "name": "study_cantilever",
+  "base_document": "model.FCStd",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa",
+    "mass": "kg"
+  },
+  "parameters": [
+    {
+      "id": "Length",
+      "label": "Bar length",
+      "type": "continuous",
+      "min": 100,
+      "max": 100,
+      "value": 100,
+      "unit": "mm",
+      "active": true,
+      "fixed": true,
+      "binding": {
+        "kind": "property",
+        "object": "Block",
+        "property": "Length"
+      }
+    },
+    {
+      "id": "Width",
+      "label": "Bar width",
+      "type": "continuous",
+      "min": 10,
+      "max": 10.4,
+      "unit": "mm",
+      "active": true,
+      "binding": {
+        "kind": "property",
+        "object": "Block",
+        "property": "Width"
+      }
+    }
+  ],
+  "couplings": [],
+  "parts": [
+    {
+      "name": "Block",
+      "role": "structure",
+      "material": "Steel",
+      "mesh": {
+        "size": 1.5,
+        "order": 1
+      }
+    }
+  ],
+  "materials_file": "materials.csv",
+  "loads": [
+    {
+      "id": "FIX1",
+      "name": "wall",
+      "type": "fixed",
+      "target": {
+        "kind": "face",
+        "part": "Block",
+        "plane": {
+          "axis": "x",
+          "value": 0
+        }
+      },
+      "dof": [
+        "ux",
+        "uy",
+        "uz"
+      ],
+      "value": 0
+    },
+    {
+      "id": "LC1",
+      "name": "tip",
+      "type": "force",
+      "target": {
+        "kind": "face",
+        "part": "Block",
+        "plane": {
+          "axis": "x",
+          "value": 100
+        }
+      },
+      "magnitude": 500,
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "dof": 3,
+      "total": true
+    }
+  ],
+  "bolts": [],
+  "contacts": {
+    "pairs": [],
+    "overrides": []
+  },
+  "constraints": [],
+  "objective": {},
+  "solver": {
+    "timeout_s": 600
+  },
+  "optimization": {},
+  "output": {},
+  "material": {
+    "name": "Steel",
+    "E": 210000,
+    "nu": 0.3,
+    "density": 7.85e-9
+  },
+  "mesh": {
+    "size": 1.5,
+    "order": 1
+  },
+  "node_sets": {},
+  "reaction_node_set": "FIXED",
+  "expected": {}
+}

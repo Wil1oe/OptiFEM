@@ -1,0 +1,42 @@
+{
+ "payload": {
+  "boot_id": "cd3a8dac-da02-40ae-9428-8880989ffbb1",
+  "cores": 12,
+  "done": 1,
+  "failed": 0,
+  "hashes": [
+   "3ec218d7cfcbe57fb79e180efdd5814417b7c08f5922e4bd80c6b029fe3b025b"
+  ],
+  "heartbeat": 6,
+  "heartbeat_mono": 23518.468485245,
+  "last_event_mono": 23518.461904752,
+  "mesh": "4 mm, order 1",
+  "pending": 0,
+  "phase": "campaign",
+  "pid": 155923,
+  "plan": [],
+  "prior_s": 60.18763940899953,
+  "prior_source": "mesh estimate ({workdir}/pilot-20261113-111544-979b/study.db)",
+  "reused": 0,
+  "root": "{run_dir}",
+  "running": 0,
+  "running_mono": [],
+  "sample_times": [
+   61.376
+  ],
+  "schema": "optifem/progress/v1",
+  "skipped": 0,
+  "stage": "campaign",
+  "started_epoch": 1794604842.5946803,
+  "started_mono": 23457.050327309,
+  "state": "finished",
+  "store": "{run_dir}",
+  "threads_per_worker": 2,
+  "token": "a97da18ca98548f69972c242315456c0",
+  "total": 1,
+  "total_threads": 2,
+  "updated_epoch": 1794604904.012731,
+  "workers": 1
+ },
+ "source": "operator pilot-20261113-162042-0acb/campaign/progress.json (read-only copy)"
+}

@@ -1,0 +1,27 @@
+# optifem-units: stress=MPa density=kg/m3
+# OptiFEM shipped materials table (T-251). Copy a row into the study's own materials.csv
+# (the study's materials_file); OptiFEM never reads this file during a solve.
+# Isotropic rows: E, nu, yield. Orthotropic rows: E1..G23 (E/nu blank), material direction 1 =
+# the fibre direction set per part by parts[].material_axis (global | axis | cylinder_axis).
+# nu_ij = strain in j / strain in i under stress in i (Abaqus/CalculiX); nu_ji = nu_ij Ej/Ei.
+# Bamboo_Moso (orthotropic): E1 = 12000 MPa (= isotropic Bamboo_Moso E, so axial stiffness is
+# unchanged); E2 = E3 = 1000, nu12 = nu13 = 0.30, nu23 = 0.40, G12 = G13 = 800, G23 = 300 MPa are the
+# hub's conservative defaults (T-251): no complete Moso orthotropic data set could be accessed.
+# Reference (accessed, Phyllostachys bambusoides, not Moso): Ramful R. et al., Materials 2020,
+# 13(21) 5039, Table 2: EL 15000, ET 675, nuL 0.3, GL 630 MPa; full-culm transverse 500-800 MPa.
+# yield 45 MPa is longitudinal (as the isotropic row).
+name,E,nu,E1,E2,E3,nu12,nu13,nu23,G12,G13,G23,density,yield,tensile,compressive,friction,notes
+Aluminum 6061-T6 Wrought Alloy (Marine General Purpose),68900,0.33,,,,,,,,,,2700,276,310,276,,
+Aluminum 6082-T6 Wrought Alloy (Marine Structural),70000,0.33,,,,,,,,,,2700,260,310,260,,
+Aluminum 5083-H116 Marine Plate (Welded or Bent),71000,0.33,,,,,,,,,,2660,228,305,228,,
+Aluminum 5052-H32 Marine Sheet (Formed),70300,0.33,,,,,,,,,,2680,193,228,193,,
+Aluminum 6063-T6 Extruded Alloy (Clamp or Profile),68900,0.33,,,,,,,,,,2700,214,241,214,,
+Aluminum 7075-T6 High Strength (Poor Marine Corrosion),71700,0.33,,,,,,,,,,2810,503,572,503,,
+Steel 316L Stainless Annealed (Sleeve or Fitting),193000,0.27,,,,,,,,,,8000,205,485,205,,
+Steel A4-70 Stainless Cold Worked (Bolt),193000,0.27,,,,,,,,,,8000,450,700,450,,
+Hardwood Ash or Iroko (Plug),12000,0.30,,,,,,,,,,700,45,60,45,,
+EPDM Rubber 70 Shore A (Liner),10,0.49,,,,,,,,,,1100,5,10,5,,
+Bamboo_Moso,12000,0.30,,,,,,,,,,630,45,58.5,45,,
+Bamboo_Guadua,15000,0.28,,,,,,,,,,700,62,48,62,,
+Bamboo_Tuld,10000,0.32,,,,,,,,,,580,55,42,55,,
+Bamboo_Moso (orthotropic),,,12000,1000,1000,0.30,0.30,0.40,800,800,300,630,45,58.5,45,,T-251 hub defaults; E1 = isotropic Bamboo_Moso E; yield longitudinal

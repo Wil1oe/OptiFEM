@@ -1,0 +1,64 @@
+*HEADING
+iso
+** units: mm, N, MPa, tonne
+*NODE
+1, 0, 0, 0
+2, 1, 0, 0
+3, 1, 1, 0
+4, 0, 1, 0
+5, 0, 0, 1
+6, 1, 0, 1
+7, 1, 1, 1
+8, 0, 1, 1
+9, 2, 0, 0
+10, 2, 1, 0
+11, 2, 0, 1
+12, 2, 1, 1
+*ELEMENT, TYPE=C3D8, ELSET=EALL
+1, 1, 2, 3, 4, 5, 6, 7, 8
+2, 2, 9, 10, 3, 6, 11, 12, 7
+*NSET, NSET=NALL
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+*NSET, NSET=FIX
+1, 4, 5, 8
+*NSET, NSET=TIP
+9, 10, 11, 12
+*ELSET, ELSET=Left
+1
+*ELSET, ELSET=Right
+2
+*MATERIAL, NAME=Steel
+*ELASTIC
+210000, 0.3
+*DENSITY
+7.85e-09
+*SOLID SECTION, ELSET=EALL, MATERIAL=Steel
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 1, 0
+4, 1, 1, 0
+5, 1, 1, 0
+8, 1, 1, 0
+1, 2, 2, 0
+4, 2, 2, 0
+5, 2, 2, 0
+8, 2, 2, 0
+1, 3, 3, 0
+4, 3, 3, 0
+5, 3, 3, 0
+8, 3, 3, 0
+*CLOAD
+9, 3, -2.5
+10, 3, -2.5
+11, 3, -2.5
+12, 3, -2.5
+*NODE FILE
+U
+*NODE FILE
+RF
+*EL FILE
+S
+*NODE PRINT, NSET=FIX, TOTALS=YES
+RF
+*END STEP

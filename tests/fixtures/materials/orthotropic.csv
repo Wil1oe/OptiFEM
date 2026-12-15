@@ -1,0 +1,3 @@
+# optifem-units: stress=MPa density=kg/m3
+name,E1,E2,E3,nu12,nu13,nu23,G12,G13,G23,density,tensile,compressive,friction
+Bamboo_Moso,12000,1500,1500,0.30,0.30,0.25,1200,1200,1000,630,58.5,45,0.35

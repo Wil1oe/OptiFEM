@@ -1,0 +1,36 @@
+#!/bin/sh
+# Entry point of the OptiFEM runner image (tools/offload/Dockerfile).
+# Runs as the invoking uid (docker run --user $(id -u):$(id -g)): that uid has
+# no passwd entry, so HOME falls back to a private writable folder for
+# FreeCAD's user settings.
+#
+# T-241: the slim image carries no toolchain. FreeCAD/gmsh/ccx come from the
+# folder optifem-toolchain-<id> mounted read-only at /opt/toolchain. Before
+# run/resume/plan/pack the folder is checked (TOOLCHAIN.json id = the id this
+# image expects, MANIFEST.sha256 intact, sha256 of FreeCADCmd, gmsh and ccx);
+# a missing, foreign or damaged toolchain is refused with ONE line (exit 2).
+#   optifem-job verify-toolchain [--full] [--json]   checks it on demand
+#                                                    (--full: every file)
+# The paths can be overridden for tests only (OPTIFEM_TOOLCHAIN_ROOT,
+# OPTIFEM_EXPECTED_TOOLCHAIN_FILE, OPTIFEM_TOOLCHAIN_PY, OPTIFEM_JOB_PY).
+TC="${OPTIFEM_TOOLCHAIN_ROOT:-/opt/toolchain}"
+EXPECT_FILE="${OPTIFEM_EXPECTED_TOOLCHAIN_FILE:-/opt/optifem/expected-toolchain}"
+TCPY="${OPTIFEM_TOOLCHAIN_PY:-/opt/optifem/toolchain.py}"
+JOBPY="${OPTIFEM_JOB_PY:-/opt/optifem/addon/Mod/OptiFEM/cli/optifem_job.py}"
+if [ -z "${HOME:-}" ] || [ "$HOME" = "/" ] || ! [ -w "$HOME" ]; then
+  HOME="/tmp/optifem-home-$(id -u)"
+  export HOME
+fi
+mkdir -p "$HOME" 2>/dev/null || true
+case "${1:-}" in
+  verify-toolchain)
+    shift
+    exec python3 -I "$TCPY" verify --root "$TC" --expect-file "$EXPECT_FILE" "$@"
+    ;;
+  ""|-h|--help|help|status|stop)
+    ;;
+  *)
+    python3 -I "$TCPY" check --root "$TC" --expect-file "$EXPECT_FILE" >/dev/null || exit 2
+    ;;
+esac
+exec python3 "$JOBPY" "$@"

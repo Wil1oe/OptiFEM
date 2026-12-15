@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OptiFEM study",
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "base_document",
+    "units",
+    "parameters",
+    "parts",
+    "materials_file",
+    "loads",
+    "bolts",
+    "contacts",
+    "constraints",
+    "objective",
+    "solver",
+    "optimization",
+    "output"
+  ],
+  "properties": {
+    "schema": {
+      "const": "optifem/study/v1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_document": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "type": "object",
+      "required": [
+        "length",
+        "force",
+        "stress",
+        "mass"
+      ],
+      "properties": {
+        "length": {
+          "const": "mm"
+        },
+        "force": {
+          "const": "N"
+        },
+        "stress": {
+          "const": "MPa"
+        },
+        "mass": {
+          "const": "kg"
+        }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "active": {
+            "type": "boolean",
+            "description": "SPEC 5.2: parameter is part of the DOE sampling space."
+          },
+          "fixed": {
+            "type": "boolean",
+            "description": "DERIVED, not user-editable (T-097): true when the parameter cannot be sampled - missing min or max, step <= 0, a discrete with no values, or a derived parameter. Held at the model value and excluded from sampling."
+          },
+          "fixed_reason": {
+            "type": "string",
+            "enum": ["no range", "no values", "invalid step", "derived", "explicit"],
+            "description": "Why the parameter is fixed; written with fixed=true so the UI and reports can explain it."
+          },
+          "min": {"type": ["number", "null"], "description": "Optional: a missing bound auto-fixes the parameter."},
+          "max": {"type": ["number", "null"], "description": "Optional: a missing bound auto-fixes the parameter."},
+          "step": {"type": ["number", "null"], "description": "Optional: step <= 0 auto-fixes the parameter."}
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "materials_file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "loads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "type": {"enum": ["force", "weight", "fixed"]},
+          "target": {
+            "type": "object",
+            "description": "face/point/box target: part + (sub | point | box | plane)"
+          },
+          "magnitude": {"type": "number"},
+          "direction": {"type": "array", "items": {"type": "number"}},
+          "dof": {
+            "type": "array",
+            "items": {"enum": ["ux", "uy", "uz", "rx", "ry", "rz"]},
+            "description": "fixed conditions: constrained DOFs (D-002 deviation, type=fixed)"
+          },
+          "value": {"type": "number", "description": "fixed value, default 0"}
+        }
+      }
+    },
+    "bolts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contacts": {
+      "type": "object",
+      "required": [
+        "pairs",
+        "overrides"
+      ],
+      "properties": {
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "frozen_at": {
+          "type": "string"
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "objective": {
+      "type": "object"
+    },
+    "solver": {
+      "type": "object"
+    },
+    "optimization": {
+      "type": "object"
+    },
+    "output": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,15 @@
+{
+  "source": "M3 acceptance, FreeCAD 1.1.1, 2026-10-28 (STATUS.json). Regression pin of the recorded measurement; not a new physics target.",
+  "job": "cantilever (500 N tip load, E 210 GPa)",
+  "mesh": {
+    "elements": 977371,
+    "nodes": 200014,
+    "order": 1,
+    "fallback_reason": "high-order Jacobian"
+  },
+  "values": {
+    "max_displacement_mm": 1.0589705234491689,
+    "max_stress_mpa": 160.68819145271368,
+    "reaction_N": 500.00005681000124
+  }
+}

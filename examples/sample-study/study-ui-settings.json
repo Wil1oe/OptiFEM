@@ -1,0 +1,15 @@
+{
+  "samples": 16,
+  "workers": 2,
+  "seed": 1,
+  "mode": "optimize",
+  "strategy": "detailed",
+  "selection": "surrogate",
+  "full_chain": true,
+  "workdir": "run",
+  "min_pareto_points": 3,
+  "timeout_min": 15,
+  "threads_per_worker": 2,
+  "advanced_open": true,
+  "offload_open": false
+}

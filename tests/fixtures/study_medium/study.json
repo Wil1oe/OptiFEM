@@ -1,0 +1,127 @@
+{
+  "schema": "optifem/study/v1",
+  "name": "study_medium",
+  "base_document": "model.FCStd",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa",
+    "mass": "kg"
+  },
+  "parameters": [
+    {
+      "id": "Length",
+      "type": "continuous",
+      "min": 90,
+      "max": 110,
+      "unit": "mm",
+      "active": true,
+      "binding": {
+        "kind": "property",
+        "object": "Block",
+        "property": "Length"
+      }
+    },
+    {
+      "id": "Width",
+      "type": "continuous",
+      "min": 90,
+      "max": 110,
+      "unit": "mm",
+      "active": true,
+      "binding": {
+        "kind": "property",
+        "object": "Block",
+        "property": "Width"
+      }
+    },
+    {
+      "id": "Height",
+      "type": "continuous",
+      "min": 100,
+      "max": 100,
+      "value": 100,
+      "unit": "mm",
+      "active": true,
+      "fixed": true,
+      "binding": {
+        "kind": "property",
+        "object": "Block",
+        "property": "Height"
+      }
+    }
+  ],
+  "couplings": [],
+  "parts": [
+    {
+      "name": "Block",
+      "role": "structure",
+      "material": "Steel",
+      "mesh": {
+        "size": 3.4,
+        "order": 1
+      }
+    }
+  ],
+  "materials_file": "materials.csv",
+  "loads": [
+    {
+      "name": "top",
+      "node_set": "LOAD",
+      "dof": 3,
+      "magnitude": -1000,
+      "total": true
+    }
+  ],
+  "bolts": [],
+  "contacts": {
+    "pairs": [],
+    "overrides": []
+  },
+  "constraints": [
+    {
+      "node_set": "FIXED",
+      "dof": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "objective": {},
+  "solver": {
+    "timeout_s": 900
+  },
+  "optimization": {},
+  "output": {},
+  "material": {
+    "name": "Steel",
+    "E": 210000,
+    "nu": 0.3,
+    "density": 7.85e-9
+  },
+  "mesh": {
+    "size": 3.4,
+    "order": 1
+  },
+  "node_sets": {
+    "FIXED": {
+      "box": {
+        "z": [
+          -0.1,
+          0.1
+        ]
+      }
+    },
+    "LOAD": {
+      "box": {
+        "z": [
+          99.9,
+          100.1
+        ]
+      }
+    }
+  },
+  "reaction_node_set": "FIXED",
+  "expected": {}
+}

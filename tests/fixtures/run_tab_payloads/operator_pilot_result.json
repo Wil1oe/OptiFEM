@@ -1,0 +1,76 @@
+{
+ "payload": {
+  "fallback_reason": "",
+  "job_id": "optifem-test-1-3ec218d7cf",
+  "mesh": {
+   "elements": 43016,
+   "fallback_reason": "",
+   "mesh_order": 1,
+   "nodes": 9759
+  },
+  "mesh_order": 1,
+  "results": {
+   "bolt_force_N": 0.0,
+   "checks": {},
+   "excluded_parts": [],
+   "mass_cad_volumes_mm3": {
+    "Body": 278296.237571,
+    "Body001": 262751.30218
+   },
+   "mass_kg": 0.35925254119572253,
+   "mass_parts": [
+    "Body",
+    "Body001"
+   ],
+   "mass_source": "cad",
+   "max_displacement_mm": 0.06539447953840449,
+   "max_stress_mpa": 5.224047134822486,
+   "reaction_force_N": [
+    999.9999149,
+    -2.0180000023017897e-05,
+    0.00026100000003737023
+   ],
+   "reaction_moment_Nmm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "status": "ok",
+  "target_resolution": [
+   {
+    "count": 277,
+    "detail": {
+     "axis": "z",
+     "surface": "Plane",
+     "tolerance": 0.0001,
+     "value": 0.0
+    },
+    "kind": "face",
+    "load": 1,
+    "node_set": "TGT_a75edcb0"
+   },
+   {
+    "count": 230,
+    "detail": {
+     "axis": "z",
+     "surface": "Plane",
+     "tolerance": 0.0001,
+     "value": 100.00000000000003
+    },
+    "kind": "face",
+    "load": 2,
+    "node_set": "TGT_6f247611"
+   }
+  ],
+  "versions": {
+   "ccx": "2.21",
+   "freecad": "1.1.4",
+   "freecad_cli": "/snap/freecad/2904/usr/bin/FreeCADCmd",
+   "gmsh": "4.13.1",
+   "optifem": "0.1.0",
+   "python": "3.12.3"
+  }
+ },
+ "source": "operator pilot-20261113-162042-0acb/variants/3ec218d7cfcbe57f/run/result.json (read-only copy)"
+}

@@ -1,0 +1,3 @@
+# optifem-units: stress=MPa density=kg/m3
+name,E,nu,density,yield
+Mystery,71000,0.33,2660,

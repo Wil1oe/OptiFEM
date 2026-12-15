@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OptiFEM Task",
+  "type": "object",
+  "required": ["id","title","objective","acceptance","write_scope","report_path"],
+  "properties": {
+    "id": {"type":"string","pattern":"^T-[0-9]{3}$"},
+    "title": {"type":"string"},
+    "phase": {"type":"string"},
+    "objective": {"type":"string"},
+    "acceptance": {"type":"array","items":{"type":"string"}},
+    "write_scope": {"type":"array","items":{"type":"string"}},
+    "context_files": {"type":"array","items":{"type":"string"}},
+    "report_path": {"type":"string"},
+    "max_runtime_min": {"type":"integer","minimum":1}
+  },
+  "additionalProperties": false
+}

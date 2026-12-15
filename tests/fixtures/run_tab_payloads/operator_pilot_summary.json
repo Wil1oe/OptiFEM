@@ -1,0 +1,160 @@
+{
+ "payload": {
+  "completed": 1,
+  "counts": {
+   "done": 1,
+   "failed": 0,
+   "pending": 0,
+   "running": 0,
+   "skipped": 0
+  },
+  "coupling_skips": [],
+  "disk": {
+   "free_bytes": 14641598464,
+   "ok": true,
+   "per_run_bytes": 430542,
+   "per_run_source": "default",
+   "required_bytes": 645813,
+   "safety": 1.5
+  },
+  "enqueued": 1,
+  "failed": 0,
+  "keep_bulk": null,
+  "memory": {
+   "available": true,
+   "basis": "measured peak RSS (15 run(s), up to 113,260 elements): 66.4 MB + 13.3 KB/element",
+   "budget_bytes": 4155152180,
+   "elements": 43016,
+   "fit_size_mm": 4.0,
+   "include_verify": false,
+   "mem_available_bytes": 6538432512,
+   "mem_total_bytes": 15888535552,
+   "message": "memory ok: ~624.2 MB per run x 1 = 624.2 MB of 3.9 GB available after reserve",
+   "ok": true,
+   "order": 1,
+   "per_run_bytes": 654506943,
+   "reduced": false,
+   "refuse": false,
+   "reserve_bytes": 2383280332,
+   "size": 4.0,
+   "total_bytes": 654506943,
+   "workers": 1,
+   "workers_requested": 1
+  },
+  "mesh": {
+   "order": 1,
+   "size": 4.0
+  },
+  "mesh_source": "study",
+  "peak_rss_bytes": 895848448,
+  "pending": 0,
+  "pruned": 0,
+  "rss_by_worker": {
+   "worker-0@155923": {
+    "peak_bytes": 895848448,
+    "variants": 1
+   }
+  },
+  "samples": 1,
+  "seed": 0,
+  "skipped": 0,
+  "source_hash_after": "ddb695f0ba3171d9279ca5741fa14833b85cd81bf2fda2026b9a6207107a48f0",
+  "source_hash_before": "ddb695f0ba3171d9279ca5741fa14833b85cd81bf2fda2026b9a6207107a48f0",
+  "source_unchanged": true,
+  "stopped": false,
+  "store": "{run_dir}/study.db",
+  "study": "{study_dir}/study.json",
+  "threads": {
+   "cores": 12,
+   "recommended_max": 10,
+   "threads_per_worker": 2,
+   "total_threads": 2,
+   "workers": 1
+  },
+  "threads_per_worker": 2,
+  "timeout_s": 1800,
+  "timeout_source": "cli",
+  "variants": [
+   {
+    "attempts": 1,
+    "exception": null,
+    "failure_code": null,
+    "parameters": {
+     "Bamboo_OD": 82.99898331862717,
+     "Bamboo_Wall_Thickness": 12.579544029403024,
+     "FuzzyTolerance": null,
+     "Length": null,
+     "Pad001.FuzzyTolerance": null,
+     "Pad001.Length": null
+    },
+    "peak_rss_bytes": 895848448,
+    "result_path": "{run_dir}/variants/3ec218d7cfcbe57f/run/result.json",
+    "run_id": 1,
+    "status": "done",
+    "wall_time": 61.376
+   }
+  ],
+  "verify_mesh": {
+   "order": 1,
+   "size": 2.667
+  },
+  "version_warnings": [
+   "freecad 1.1.4 not in tested matrix 0.21.2, 1.1.1",
+   "gmsh 4.13.1 not in tested matrix 4.12.1"
+  ],
+  "versions": {
+   "ccx": "2.21",
+   "freecad": "1.1.4",
+   "freecad_cli": "/snap/freecad/2904/usr/bin/FreeCADCmd",
+   "gmsh": "4.13.1",
+   "optifem": "0.1.0",
+   "python": "3.12.3"
+  },
+  "wall_time": 61.416,
+  "watchdog": {
+   "events": [],
+   "memory_stopped": false,
+   "oom_killed": 0,
+   "reserve_bytes": 2383280332,
+   "stop_requested": false
+  },
+  "worker_plan": {
+   "cores": 12,
+   "memory": {
+    "available": true,
+    "basis": "measured peak RSS (15 run(s), up to 113,260 elements): 66.4 MB + 13.3 KB/element",
+    "budget_bytes": 4155152180,
+    "elements": 43016,
+    "fit_size_mm": 4.0,
+    "include_verify": false,
+    "mem_available_bytes": 6538432512,
+    "mem_total_bytes": 15888535552,
+    "message": "memory ok: ~624.2 MB per run x 1 = 624.2 MB of 3.9 GB available after reserve",
+    "ok": true,
+    "order": 1,
+    "per_run_bytes": 654506943,
+    "reduced": false,
+    "refuse": false,
+    "reserve_bytes": 2383280332,
+    "size": 4.0,
+    "total_bytes": 654506943,
+    "workers": 1,
+    "workers_requested": 1
+   },
+   "ram_gb": 14.797,
+   "ram_per_worker_gb": 4.0,
+   "recommended": 3,
+   "source": "override",
+   "threads": {
+    "cores": 12,
+    "recommended_max": 10,
+    "threads_per_worker": 2,
+    "total_threads": 2,
+    "workers": 1
+   },
+   "workers": 1
+  },
+  "workers": 1
+ },
+ "source": "operator pilot-20261113-162042-0acb/summary.json (read-only copy)"
+}

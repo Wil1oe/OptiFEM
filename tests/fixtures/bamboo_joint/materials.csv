@@ -1,0 +1,16 @@
+# optifem-units: stress=MPa density=kg/m3
+# ISOTROPIC-EQUIVALENT pilot copy: bamboo rows use E=E1 and nu=nu12; ortho columns blank.
+name,E,nu,E1,E2,E3,nu12,nu13,nu23,G12,G13,G23,density,yield,tensile,compressive,friction
+Aluminum 6061-T6 Wrought Alloy (Marine General Purpose),68900,0.33,,,,,,,,,,2700,276,310,276,
+Aluminum 6082-T6 Wrought Alloy (Marine Structural),70000,0.33,,,,,,,,,,2700,260,310,260,
+Aluminum 5083-H116 Marine Plate (Welded or Bent),71000,0.33,,,,,,,,,,2660,228,305,228,
+Aluminum 5052-H32 Marine Sheet (Formed),70300,0.33,,,,,,,,,,2680,193,228,193,
+Aluminum 6063-T6 Extruded Alloy (Clamp or Profile),68900,0.33,,,,,,,,,,2700,214,241,214,
+Aluminum 7075-T6 High Strength (Poor Marine Corrosion),71700,0.33,,,,,,,,,,2810,503,572,503,
+Steel 316L Stainless Annealed (Sleeve or Fitting),193000,0.27,,,,,,,,,,8000,205,485,205,
+Steel A4-70 Stainless Cold Worked (Bolt),193000,0.27,,,,,,,,,,8000,450,700,450,
+Hardwood Ash or Iroko (Plug),12000,0.30,,,,,,,,,,700,45,60,45,
+EPDM Rubber 70 Shore A (Liner),10,0.49,,,,,,,,,,1100,5,10,5,
+Bamboo_Moso,12000,0.30,,,,,,,,,,630,45,58.5,45,
+Bamboo_Guadua,15000,0.28,,,,,,,,,,700,62,48,62,
+Bamboo_Tuld,10000,0.32,,,,,,,,,,580,55,42,55,

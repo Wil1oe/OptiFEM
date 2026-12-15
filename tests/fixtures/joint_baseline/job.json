@@ -1,0 +1,78 @@
+{
+  "bolt": "bolt",
+  "boundaries": [
+    {
+      "dof": [
+        1,
+        2,
+        3
+      ],
+      "node_set": "FIXED"
+    }
+  ],
+  "document": "model.FCStd",
+  "expected": {
+    "bolt_force_N": 20200,
+    "max_stress_mpa": 120.0,
+    "max_stress_mpa_note": "HISTORICAL, NOT GATED (T-257): the 120 MPa target is undocumented; no derivation exists anywhere in the repo (T-255 and its independent review searched). Do not try to hit it (T-029 stalled on it). Only bolt_force_N is gated (tests/golden/test_joint_bolt.py, beam fixture, 5 percent)."
+  },
+  "geometry": {
+    "solid_count": 3
+  },
+  "id": "joint_baseline",
+  "loads": [
+    {
+      "dof": 3,
+      "magnitude": -1000,
+      "node_set": "LOAD",
+      "total": true
+    }
+  ],
+  "material": {
+    "E": 210000,
+    "density": 7.85e-09,
+    "name": "Steel",
+    "nu": 0.3
+  },
+  "mesh": {
+    "gmsh": "gmsh",
+    "order": 2,
+    "size": 2.0
+  },
+  "node_sets": {
+    "FIXED": {
+      "box": {
+        "x": [
+          0,
+          1
+        ]
+      }
+    },
+    "LOAD": {
+      "box": {
+        "x": [
+          119,
+          120.1
+        ]
+      }
+    }
+  },
+  "parameters": [],
+  "reaction_node_set": "FIXED",
+  "result": "result.json",
+  "workdir": "run",
+  "contacts": [
+    {
+      "master_part": "Plate_Lower",
+      "slave_part": "Plate_Upper",
+      "type": "tie",
+      "tolerance": 0.1
+    }
+  ],
+  "pretensions": [
+    {
+      "part": "Bolt",
+      "preload_N": 20200
+    }
+  ]
+}

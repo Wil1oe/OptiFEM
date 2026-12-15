@@ -1,0 +1,18 @@
+{
+  "source": "same M3 acceptance run; tolerances are repeatability margins for a regression pin",
+  "values": {
+    "max_displacement_mm": 1.0589705234491689,
+    "max_stress_mpa": 160.68819145271368,
+    "reaction_N": 500.00005681000124
+  },
+  "reference": {
+    "max_displacement_mm": 1.063,
+    "max_stress_mpa": 167.5,
+    "load_N": 500
+  },
+  "tolerances": {
+    "max_displacement_mm": 0.000001,
+    "max_stress_mpa": 0.000001,
+    "reaction_N": 0.000001
+  }
+}

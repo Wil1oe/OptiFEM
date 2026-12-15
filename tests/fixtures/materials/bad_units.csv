@@ -1,0 +1,3 @@
+# optifem-units: stress=GPa density=kg/m3
+name,E,nu,density,yield
+5083-H116,71,0.33,2660,228

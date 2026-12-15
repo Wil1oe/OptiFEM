@@ -1,0 +1,73 @@
+{
+ "payload": {
+  "alive": true,
+  "disk_free": 14575181824,
+  "done": 0,
+  "elapsed_s": 1.1,
+  "eta_s": null,
+  "failed": 0,
+  "indeterminate": true,
+  "pending": 0,
+  "phase": "report",
+  "pid": 164885,
+  "progress_age_s": 0.0,
+  "running": 0,
+  "skipped": 0,
+  "stage": "report",
+  "stage_token": "65c1a60f91454bcdb207a4a45947cc4e",
+  "state": "running",
+  "stores": [
+   {
+    "counts": {
+     "done": 6,
+     "failed": 0,
+     "pending": 0,
+     "running": 0,
+     "skipped": 0,
+     "total": 6
+    },
+    "mesh": "8 mm, order 1",
+    "other_rows": 0,
+    "progress": true,
+    "store": "doe",
+    "this_run_total": 6,
+    "token": "8287ddbc70d94767bedc777e72c84f8e"
+   },
+   {
+    "counts": {
+     "done": 1,
+     "failed": 0,
+     "pending": 0,
+     "running": 0,
+     "skipped": 0,
+     "total": 1
+    },
+    "mesh": "8 mm, order 1",
+    "other_rows": 0,
+    "progress": true,
+    "store": "pilot-20261113-164545-2c13",
+    "this_run_total": 1,
+    "token": "ac52ae22c25046a4b7be1489d51f434a"
+   },
+   {
+    "counts": {
+     "done": 1,
+     "failed": 0,
+     "pending": 0,
+     "running": 0,
+     "skipped": 0,
+     "total": 1
+    },
+    "mesh": "5.333 mm, order 1",
+    "other_rows": 0,
+    "progress": true,
+    "store": "verify",
+    "this_run_total": 1,
+    "token": "8287ddbc70d94767bedc777e72c84f8e"
+   }
+  ],
+  "total": 0,
+  "workdir": "{workdir}"
+ },
+ "source": "real --status during the T-228 chain smoke (offscreen run_widget, real launcher), t=49.2 s"
+}

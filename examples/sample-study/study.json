@@ -1,0 +1,352 @@
+{
+  "schema": "optifem/study/v1",
+  "name": "sample-study",
+  "base_document": "sample-model.FCStd",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa",
+    "mass": "kg"
+  },
+  "parameters": [
+    {
+      "id": "Tube_OD",
+      "label": "Tube_OD",
+      "binding": {
+        "kind": "spreadsheet",
+        "object": "Params",
+        "alias": "Tube_OD"
+      },
+      "type": "continuous",
+      "unit": "mm",
+      "active": true,
+      "fixed": false,
+      "group": "Params",
+      "value": 40.0,
+      "min": 30.0,
+      "max": 50.0,
+      "step": 2.0
+    },
+    {
+      "id": "Tube_Wall",
+      "label": "Tube_Wall",
+      "binding": {
+        "kind": "spreadsheet",
+        "object": "Params",
+        "alias": "Tube_Wall"
+      },
+      "type": "integer",
+      "unit": "mm",
+      "active": true,
+      "fixed": false,
+      "group": "Params",
+      "value": 4,
+      "min": 2,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "id": "Plate_Width",
+      "label": "Plate_Width",
+      "binding": {
+        "kind": "spreadsheet",
+        "object": "Params",
+        "alias": "Plate_Width"
+      },
+      "type": "discrete",
+      "unit": "mm",
+      "active": true,
+      "fixed": false,
+      "group": "Params",
+      "value": 80.0,
+      "values": [
+        60.0,
+        70.0,
+        80.0,
+        90.0
+      ]
+    },
+    {
+      "id": "Tube_Offset",
+      "label": "Tube_Offset",
+      "binding": {
+        "kind": "spreadsheet",
+        "object": "Params",
+        "alias": "Tube_Offset"
+      },
+      "type": "continuous",
+      "unit": "mm",
+      "active": true,
+      "fixed": false,
+      "group": "Params",
+      "value": 20.0,
+      "min": 10.0,
+      "max": 30.0,
+      "step": 5.0
+    },
+    {
+      "id": "Plug_Length",
+      "label": "Plug_Length",
+      "binding": {
+        "kind": "spreadsheet",
+        "object": "Params",
+        "alias": "Plug_Length"
+      },
+      "type": "continuous",
+      "unit": "mm",
+      "active": false,
+      "fixed": false,
+      "group": "Params",
+      "value": 40.0,
+      "min": 30.0,
+      "max": 60.0,
+      "step": 10.0
+    },
+    {
+      "id": "Plate_Thickness",
+      "label": "Plate_Thickness",
+      "binding": {
+        "kind": "spreadsheet",
+        "object": "Params",
+        "alias": "Plate_Thickness"
+      },
+      "type": "continuous",
+      "unit": "mm",
+      "active": true,
+      "fixed": true,
+      "group": "Params",
+      "value": 8.0,
+      "min": null,
+      "max": null,
+      "step": null,
+      "fixed_reason": "no range"
+    },
+    {
+      "id": "Tube_Length",
+      "label": "Tube_Length",
+      "binding": {
+        "kind": "spreadsheet",
+        "object": "Params",
+        "alias": "Tube_Length"
+      },
+      "type": "continuous",
+      "unit": "mm",
+      "active": true,
+      "fixed": true,
+      "group": "Params",
+      "value": 200.0,
+      "min": null,
+      "max": null,
+      "step": null,
+      "fixed_reason": "no range"
+    },
+    {
+      "id": "Plug_D",
+      "label": "Plug_D",
+      "binding": {
+        "kind": "spreadsheet",
+        "object": "Params",
+        "alias": "Plug_D"
+      },
+      "type": "derived",
+      "unit": "mm",
+      "active": true,
+      "fixed": true,
+      "group": "Params",
+      "value": 32.0,
+      "expression": "Tube_OD - 2 * Tube_Wall",
+      "fixed_reason": "derived"
+    }
+  ],
+  "couplings": [],
+  "parts": [
+    {
+      "name": "Base_Plate",
+      "role": "structure",
+      "material": "Aluminum 6061-T6",
+      "material_axis": {
+        "kind": "global"
+      }
+    },
+    {
+      "name": "Clamp_Plate",
+      "role": "structure",
+      "material": "Aluminum 6061-T6",
+      "material_axis": {
+        "kind": "global"
+      }
+    },
+    {
+      "name": "Tube",
+      "role": "structure",
+      "material": "Sample Orthotropic Tube",
+      "material_axis": {
+        "kind": "cylinder_axis"
+      }
+    },
+    {
+      "name": "Plug",
+      "role": "plug",
+      "material": "Hardwood (Plug)",
+      "material_axis": {
+        "kind": "global"
+      }
+    },
+    {
+      "name": "Bolt",
+      "role": "bolt",
+      "material": "Steel A4-70 (Bolt)",
+      "material_axis": {
+        "kind": "global"
+      },
+      "preload_mode": "all",
+      "preload_N": 20200.0
+    }
+  ],
+  "materials_file": "materials.csv",
+  "loads": [
+    {
+      "id": "FIX1",
+      "name": "Base-fixture",
+      "type": "fixed",
+      "target": {
+        "kind": "face",
+        "part": "Base_Plate",
+        "plane": {
+          "axis": "z",
+          "value": -8.0
+        }
+      },
+      "dof": [
+        "ux",
+        "uy",
+        "uz"
+      ],
+      "value": 0.0,
+      "tag": "service",
+      "note": "bottom face of the base plate is clamped"
+    },
+    {
+      "id": "LC1",
+      "name": "Side-load",
+      "type": "force",
+      "target": {
+        "kind": "face",
+        "part": "Tube",
+        "plane": {
+          "axis": "z",
+          "value": 208.0
+        }
+      },
+      "magnitude": 400.0,
+      "unit": "N",
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "moment": null,
+      "edge": "",
+      "tag": "service",
+      "note": "horizontal force on the top end of the tube"
+    },
+    {
+      "id": "LC2",
+      "name": "Top-mass",
+      "type": "weight",
+      "target": {
+        "kind": "face",
+        "part": "Tube",
+        "plane": {
+          "axis": "z",
+          "value": 208.0
+        }
+      },
+      "magnitude": 5.0,
+      "unit": "kg",
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "moment": null,
+      "edge": "",
+      "tag": "service",
+      "note": "a 5 kg mass carried on the top of the tube"
+    }
+  ],
+  "bolts": [],
+  "contacts": {
+    "accepted": true,
+    "pairs": [
+      {
+        "a": "Base_Plate",
+        "b": "Clamp_Plate",
+        "type": "tie",
+        "confidence": 1.0
+      },
+      {
+        "a": "Bolt",
+        "b": "Clamp_Plate",
+        "type": "tie",
+        "confidence": 1.0
+      },
+      {
+        "a": "Bolt",
+        "b": "Base_Plate",
+        "type": "tie",
+        "confidence": 1.0
+      },
+      {
+        "a": "Tube",
+        "b": "Clamp_Plate",
+        "type": "tie",
+        "confidence": 1.0
+      },
+      {
+        "a": "Plug",
+        "b": "Tube",
+        "type": "tie",
+        "confidence": 1.0
+      },
+      {
+        "a": "Plug",
+        "b": "Clamp_Plate",
+        "type": "tie",
+        "confidence": 1.0
+      }
+    ],
+    "overrides": []
+  },
+  "constraints": [],
+  "objective": {},
+  "solver": {
+    "timeout_s": 900
+  },
+  "mesh": {
+    "size": 3.0,
+    "order": 2
+  },
+  "optimization": {
+    "selection": "surrogate",
+    "limits": {
+      "max_displacement_mm": 3.75,
+      "max_stress_mpa": 22.5
+    },
+    "stress_measure": {
+      "kind": "raw",
+      "d": "auto"
+    },
+    "stress_limit": {
+      "kind": "per_part_fos",
+      "fos": 2.0
+    },
+    "infill_rounds": 2,
+    "min_pareto_points": 3
+  },
+  "output": {},
+  "ui": {
+    "seed": 1,
+    "working_dir": "."
+  }
+}

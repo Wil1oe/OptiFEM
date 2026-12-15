@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OptiFEM Report",
+  "type": "object",
+  "required": ["task_id","status","summary","files","tests","blockers","next"],
+  "properties": {
+    "task_id": {"type":"string","pattern":"^T-[0-9]{3}$"},
+    "status": {"enum":["done","blocked","failed"]},
+    "summary": {"type":"string","maxLength":600},
+    "files": {"type":"array","items":{"type":"string"}},
+    "tests": {
+      "type":"object",
+      "required":["passed","failed"],
+      "properties":{"passed":{"type":"integer"},"failed":{"type":"integer"}}
+    },
+    "blockers": {"type":"array","items":{"type":"string"}},
+    "next": {"type":"string"}
+  },
+  "additionalProperties": false
+}

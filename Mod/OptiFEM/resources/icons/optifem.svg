@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="OptiFEM optifem">
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#123a5a" stroke="#0b1622" stroke-width="2"/>
+  <path d="M14 46 L26 18 L38 46 M22 36 L42 36 M46 18 L46 46" fill="none" stroke="#7fd4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="32" y="43" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">OF</text>
+</svg>

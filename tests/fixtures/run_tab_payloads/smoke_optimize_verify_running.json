@@ -1,0 +1,130 @@
+{
+ "payload": {
+  "alive": true,
+  "disk_free": 14578151424,
+  "done": 0,
+  "elapsed_s": 25.3,
+  "eta_s": 24.4,
+  "failed": 0,
+  "heartbeat_age_s": 0.5,
+  "indeterminate": false,
+  "mesh": "5.333 mm, order 1",
+  "pending": 0,
+  "phase": "verify",
+  "pid": 162864,
+  "progress": {
+   "done": 0,
+   "eta_basis": "estimate",
+   "eta_high_s": 24.4,
+   "eta_low_s": 24.4,
+   "eta_reason": null,
+   "eta_s": 24.4,
+   "eta_samples": 0,
+   "eta_source": "DOE median x 3.38 (elements ratio)",
+   "failed": 0,
+   "heartbeat_age_s": 0.5,
+   "median_s": 24.888,
+   "mesh": "5.333 mm, order 1",
+   "overall": 0.4705,
+   "path": "{workdir}/verify/campaign/progress.json",
+   "pending": 0,
+   "phase": "verify",
+   "phases": [
+    {
+     "done": 6,
+     "failed": 0,
+     "finished": 6,
+     "id": "doe",
+     "phase": "doe",
+     "scale": 1.0,
+     "state": "finished",
+     "total": 6,
+     "workers": 2
+    },
+    {
+     "done": 0,
+     "failed": 0,
+     "finished": 0,
+     "id": "verify",
+     "phase": "verify",
+     "scale": 3.3756,
+     "state": "running",
+     "total": 1,
+     "workers": 2
+    }
+   ],
+   "plan_id": "verify",
+   "progress_age_s": 0.5,
+   "reused": 0,
+   "running": 1,
+   "skipped": 0,
+   "stage": "optimize",
+   "state": "running",
+   "store": "{workdir}/verify",
+   "token": "8287ddbc70d94767bedc777e72c84f8e",
+   "total": 1,
+   "workers": 2
+  },
+  "progress_age_s": 0.5,
+  "reused": 0,
+  "running": 1,
+  "skipped": 0,
+  "stage": "optimize",
+  "stage_token": "8287ddbc70d94767bedc777e72c84f8e",
+  "state": "running",
+  "stores": [
+   {
+    "counts": {
+     "done": 6,
+     "failed": 0,
+     "pending": 0,
+     "running": 0,
+     "skipped": 0,
+     "total": 6
+    },
+    "mesh": "8 mm, order 1",
+    "other_rows": 0,
+    "progress": true,
+    "store": "doe",
+    "this_run_total": 6,
+    "token": "8287ddbc70d94767bedc777e72c84f8e"
+   },
+   {
+    "counts": {
+     "done": 1,
+     "failed": 0,
+     "pending": 0,
+     "running": 0,
+     "skipped": 0,
+     "total": 1
+    },
+    "mesh": "8 mm, order 1",
+    "other_rows": 0,
+    "progress": true,
+    "store": "pilot-20261113-164545-2c13",
+    "this_run_total": 1,
+    "token": "ac52ae22c25046a4b7be1489d51f434a"
+   },
+   {
+    "counts": {
+     "done": 0,
+     "failed": 0,
+     "pending": 1,
+     "running": 0,
+     "skipped": 0,
+     "total": 1
+    },
+    "mesh": "5.333 mm, order 1",
+    "other_rows": 0,
+    "progress": true,
+    "store": "verify",
+    "this_run_total": 1,
+    "token": "8287ddbc70d94767bedc777e72c84f8e"
+   }
+  ],
+  "total": 1,
+  "workdir": "{workdir}",
+  "workers": 2
+ },
+ "source": "real --status during the T-228 chain smoke (offscreen run_widget, real launcher), t=34.3 s"
+}

@@ -1,0 +1,140 @@
+{
+  "applied_load_N": 1000.0,
+  "baseline_design": {
+    "Bamboo_OD": 70.0,
+    "Bamboo_Wall_Thickness": 10.0
+  },
+  "generated_utc": "2026-11-10T23:56:07Z",
+  "generator": "tests/fixtures/bamboo_joint/make_golden.py",
+  "reference_design": {
+    "Bamboo_OD": 53.3,
+    "Bamboo_Wall_Thickness": 5.2
+  },
+  "schema": "optifem/golden/bamboo-joint/v1",
+  "tolerances": {
+    "mass_rel": 0.005,
+    "max_displacement_rel": 0.03,
+    "max_stress_rel": 0.03,
+    "reaction_rel": 0.01,
+    "scalar_range_abs": 1e-06,
+    "scalar_range_rel": 0.03
+  },
+  "values": {
+    "baseline": {
+      "mass_cad_kg": 0.20671679660625,
+      "mass_cad_volumes_mm3": {
+        "Body": 188495.559215,
+        "Body001": 125663.706144
+      },
+      "mass_kg": 0.20671679660620837,
+      "mass_source": "cad",
+      "max_displacement_mm": 0.11756521761534107,
+      "max_stress_mpa": 8.516853153242868,
+      "mesh": {
+        "elements": 3960,
+        "fallback_reason": "",
+        "mesh_order": 1,
+        "nodes": 1393
+      },
+      "reaction_force_N": [
+        999.9995300000002,
+        -4.500000002849447e-05,
+        -0.000319999999845777
+      ],
+      "values": {
+        "Bamboo_OD": 70.0,
+        "Bamboo_Wall_Thickness": 10.0
+      }
+    },
+    "mesh": {
+      "order": 1,
+      "size": 8
+    },
+    "pvd_datasets": 2,
+    "pvd_order": [
+      "baseline",
+      "optimum"
+    ],
+    "reference": {
+      "mass_cad_kg": 0.10120557481356002,
+      "mass_cad_volumes_mm3": {
+        "Body": 78577.515452,
+        "Body001": 73859.628684
+      },
+      "mass_kg": 0.10120557481334198,
+      "mass_source": "cad",
+      "max_displacement_mm": 0.2688540115441464,
+      "max_stress_mpa": 13.59610833551741,
+      "mesh": {
+        "elements": 3178,
+        "fallback_reason": "",
+        "mesh_order": 1,
+        "nodes": 1119
+      },
+      "reaction_force_N": [
+        999.9998499999997,
+        5.000000004962146e-05,
+        0.0010000000001184617
+      ],
+      "values": {
+        "Bamboo_OD": 53.3,
+        "Bamboo_Wall_Thickness": 5.2
+      }
+    },
+    "results_csv_header": [
+      "run_key",
+      "run_id",
+      "batch",
+      "status",
+      "feasible",
+      "failure_code",
+      "reason",
+      "param_hash",
+      "FuzzyTolerance_mm",
+      "Length_mm",
+      "Pad001.FuzzyTolerance_mm",
+      "Pad001.Length_mm",
+      "Bamboo_OD_mm",
+      "Bamboo_Wall_Thickness_mm",
+      "mass_kg",
+      "max_stress_mpa",
+      "max_displacement_mm",
+      "displacement_value",
+      "displacement_limit",
+      "displacement_margin_norm",
+      "displacement_pass",
+      "stress_value",
+      "stress_limit",
+      "stress_margin_norm",
+      "stress_pass",
+      "min_fos",
+      "fos_governing_part",
+      "mesh_nodes",
+      "mesh_elements",
+      "mesh_order_requested",
+      "mesh_order",
+      "fallback_reason",
+      "solver",
+      "wall_time",
+      "result_path"
+    ],
+    "scalar_range": {
+      "displacement_magnitude": [
+        0.0,
+        0.2688540115441464
+      ],
+      "von_mises_stress": [
+        0.14578567057860214,
+        13.59610833551741
+      ]
+    },
+    "versions": {
+      "ccx": "2.21",
+      "freecad": "1.1.4",
+      "gmsh": "4.13.1",
+      "optifem": "0.1.0",
+      "python": "3.12.3"
+    }
+  },
+  "wall_s": 8.6
+}

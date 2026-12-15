@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>OptiFEM</name>
+  <description>Parametric FEA optimization workbench for FreeCAD.</description>
+  <version>0.1.0</version>
+  <date>2026-10-24</date>
+  <maintainer email="maintainers@optifem.invalid">OptiFEM maintainers</maintainer>
+  <license file="LICENSE">LGPL-3.0-or-later</license>
+  <content>
+    <workbench>
+      <classname>OptiFEMWorkbench</classname>
+      <icon>resources/icons/optifem.svg</icon>
+      <description>Parametric FEA optimization for FreeCAD.</description>
+    </workbench>
+  </content>
+</package>

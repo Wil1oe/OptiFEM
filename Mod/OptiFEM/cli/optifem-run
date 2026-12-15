@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# OptiFEM launcher that ships inside the addon (Mod/OptiFEM/cli/optifem-run).
+#
+# Works in the installed layout where Mod/OptiFEM is copied into FreeCAD's app
+# data and no extracted bundle exists. FreeCAD parses every --option after a
+# script name as its own, so arguments reach the script through runpy.
+#
+# Usage: cli/optifem-run <script.py> [args...]
+set -u
+
+CLI_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+ADDON="$(cd -- "$CLI_DIR/.." && pwd)"
+MOD="$(cd -- "$ADDON/.." && pwd)"
+
+if [ "$#" -lt 1 ]; then
+  echo "usage: cli/optifem-run <script.py> [args...]" >&2
+  exit 2
+fi
+
+SCRIPT="$1"; shift
+case "$SCRIPT" in
+  /*) SCRIPT_PATH="$SCRIPT" ;;
+  *)
+    if [ -f "$CLI_DIR/$SCRIPT" ]; then
+      SCRIPT_PATH="$CLI_DIR/$SCRIPT"
+    elif [ -f "$ADDON/$SCRIPT" ]; then
+      SCRIPT_PATH="$ADDON/$SCRIPT"
+    else
+      SCRIPT_PATH="$CLI_DIR/$SCRIPT"
+    fi
+    ;;
+esac
+
+if [ ! -f "$SCRIPT_PATH" ]; then
+  echo "optifem-run: no such script: $SCRIPT_PATH" >&2
+  echo "optifem-run: tried $CLI_DIR/$SCRIPT and $ADDON/$SCRIPT" >&2
+  exit 2
+fi
+
+CLI=""
+if [ -n "${OPTIFEM_FREECAD:-}" ]; then
+  if [ -x "$OPTIFEM_FREECAD" ]; then
+    CLI="$OPTIFEM_FREECAD"
+  elif command -v "$OPTIFEM_FREECAD" >/dev/null 2>&1; then
+    CLI="$(command -v "$OPTIFEM_FREECAD")"
+  else
+    echo "optifem-run: OPTIFEM_FREECAD=$OPTIFEM_FREECAD is not an executable FreeCAD CLI" >&2
+    exit 3
+  fi
+else
+  for candidate in freecad.cmd freecadcmd FreeCADCmd; do
+    if command -v "$candidate" >/dev/null 2>&1; then CLI="$(command -v "$candidate")"; break; fi
+  done
+fi
+if [ -z "$CLI" ]; then
+  echo "optifem-run: no FreeCAD console binary: tried freecad.cmd, freecadcmd, FreeCADCmd; set OPTIFEM_FREECAD" >&2
+  exit 3
+fi
+echo "freecad: $CLI" >&2
+
+# G-130: the argument helper is a system python3; a FreeCAD (AppImage)
+# parent may have exported its own PYTHONHOME ('No module named encodings').
+# The subshell drops it for python3 only; FreeCAD below keeps the caller's
+# environment. Outside the snap PYTHONPATH is dropped too (the snap's own
+# python3 needs the snap's PYTHONPATH, and json/sys need nothing else).
+ARGS_JSON="$(printf '%s\0' "$@" | (
+  unset PYTHONHOME
+  [ -n "${SNAP:-}${SNAP_NAME:-}" ] || unset PYTHONPATH
+  python3 -c '
+import json, sys
+data = sys.stdin.buffer.read().split(b"\0")[:-1]
+print(json.dumps([item.decode("utf-8", "surrogateescape") for item in data]))
+'))" || exit 2
+
+exec "$CLI" -c "
+import json, os, sys, traceback, runpy
+sys.path.insert(0, '$MOD')
+for _name in [n for n in list(sys.modules) if n == 'OptiFEM' or n.startswith('OptiFEM.')]:
+    del sys.modules[_name]
+sys.argv = ['$SCRIPT_PATH'] + json.loads('''$ARGS_JSON''')
+code = 0
+try:
+    runpy.run_path('$SCRIPT_PATH', run_name='__main__')
+except SystemExit as exc:
+    if exc.code is None:
+        code = 0
+    elif isinstance(exc.code, int):
+        code = exc.code
+    else:
+        sys.stderr.write('%s\\n' % (exc.code,))
+        code = 1
+except BaseException:
+    traceback.print_exc()
+    code = 1
+sys.stdout.flush()
+sys.stderr.flush()
+os._exit(code)
+"

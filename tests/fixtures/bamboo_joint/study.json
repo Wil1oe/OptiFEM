@@ -1,0 +1,235 @@
+{
+  "base_document": "test-1.FCStd",
+  "bolts": [],
+  "constraints": [],
+  "contacts": {
+    "accepted": true,
+    "frozen_at": "2026-10-31T05:51:21Z",
+    "overrides": [
+      {
+        "a": "Body",
+        "b": "Body001",
+        "face_a": "Face1",
+        "face_b": "Face1",
+        "friction": 0.35,
+        "type": "contact"
+      }
+    ],
+    "pairs": [
+      {
+        "a": "Body",
+        "b": "Body001",
+        "confidence": 1.0,
+        "face_a": "Face1",
+        "face_b": "Face1",
+        "friction": 0.35,
+        "type": "contact"
+      }
+    ]
+  },
+  "couplings": null,
+  "loads": [
+    {
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "edge": "",
+      "id": "LC1",
+      "magnitude": 1000.0,
+      "moment": null,
+      "name": "Main-load",
+      "tag": "service",
+      "target": {
+        "kind": "face",
+        "part": "Body",
+        "sub": "Face3",
+        "surface": "plane"
+      },
+      "type": "force",
+      "unit": "N"
+    },
+    {
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "dof": [
+        "ux",
+        "uy",
+        "uz"
+      ],
+      "edge": "",
+      "id": "LC2",
+      "magnitude": 0.0,
+      "moment": null,
+      "name": "Main-fixture",
+      "tag": "service",
+      "target": {
+        "kind": "face",
+        "part": "Body001",
+        "sub": "Face3",
+        "surface": "plane"
+      },
+      "type": "fixed",
+      "unit": "",
+      "value": 0.0
+    }
+  ],
+  "materials_file": "materials.csv",
+  "mesh": {
+    "order": 1,
+    "size": 8
+  },
+  "name": "bamboo-joint",
+  "objective": {},
+  "optimization": {
+    "limits": {
+      "max_displacement_mm": 3.75,
+      "max_stress_mpa": 22.5
+    },
+    "selection": "direct"
+  },
+  "output": {},
+  "parameters": [
+    {
+      "active": true,
+      "binding": {
+        "kind": "property",
+        "object": "Pad",
+        "property": "FuzzyTolerance"
+      },
+      "fixed": true,
+      "fixed_reason": "no range",
+      "group": "Pad",
+      "id": "FuzzyTolerance",
+      "label": "FuzzyTolerance",
+      "max": null,
+      "min": null,
+      "step": null,
+      "type": "continuous",
+      "unit": "mm"
+    },
+    {
+      "active": true,
+      "binding": {
+        "kind": "property",
+        "object": "Pad",
+        "property": "Length"
+      },
+      "fixed": true,
+      "fixed_reason": "no range",
+      "group": "Pad",
+      "id": "Length",
+      "label": "Length",
+      "max": null,
+      "min": null,
+      "step": null,
+      "type": "continuous",
+      "unit": "mm"
+    },
+    {
+      "active": true,
+      "binding": {
+        "kind": "property",
+        "object": "Pad001",
+        "property": "FuzzyTolerance"
+      },
+      "fixed": true,
+      "fixed_reason": "no range",
+      "group": "Pad001",
+      "id": "Pad001.FuzzyTolerance",
+      "label": "Pad001.FuzzyTolerance",
+      "max": null,
+      "min": null,
+      "step": null,
+      "type": "continuous",
+      "unit": "mm"
+    },
+    {
+      "active": true,
+      "binding": {
+        "kind": "property",
+        "object": "Pad001",
+        "property": "Length"
+      },
+      "fixed": true,
+      "fixed_reason": "no range",
+      "group": "Pad001",
+      "id": "Pad001.Length",
+      "label": "Pad001.Length",
+      "max": null,
+      "min": null,
+      "step": null,
+      "type": "continuous",
+      "unit": "mm"
+    },
+    {
+      "active": true,
+      "binding": {
+        "constraint_index": 1,
+        "kind": "constraint",
+        "sketch": "Sketch"
+      },
+      "fixed": false,
+      "group": "Sketch",
+      "id": "Bamboo_OD",
+      "label": "Bamboo_OD",
+      "max": 90.0,
+      "min": 45.0,
+      "step": 5.0,
+      "type": "continuous",
+      "unit": "mm",
+      "value": 50.0
+    },
+    {
+      "active": true,
+      "binding": {
+        "constraint_index": 3,
+        "kind": "constraint",
+        "sketch": "Sketch"
+      },
+      "fixed": false,
+      "group": "Sketch",
+      "id": "Bamboo_Wall_Thickness",
+      "label": "Bamboo_Wall_Thickness",
+      "max": 15.0,
+      "min": 5.0,
+      "step": 2.5,
+      "type": "continuous",
+      "unit": "mm",
+      "value": 10.0
+    }
+  ],
+  "parts": [
+    {
+      "material": "Bamboo_Moso",
+      "material_axis": {
+        "kind": "global"
+      },
+      "name": "Body",
+      "role": "structure"
+    },
+    {
+      "material": "Hardwood Ash or Iroko (Plug)",
+      "material_axis": {
+        "kind": "global"
+      },
+      "name": "Body001",
+      "role": "structure"
+    }
+  ],
+  "schema": "optifem/study/v1",
+  "solver": {},
+  "ui": {
+    "seed": 1
+  },
+  "units": {
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "stress": "MPa"
+  }
+}

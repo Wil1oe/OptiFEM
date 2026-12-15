@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="OptiFEM edit_loads">
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#5c1f2a" stroke="#0b1622" stroke-width="2"/>
+  <path d="M14 18 L14 46 L48 46 M24 28 L40 28 M32 20 L32 40" fill="none" stroke="#ff9aa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="32" y="43" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">L</text>
+</svg>

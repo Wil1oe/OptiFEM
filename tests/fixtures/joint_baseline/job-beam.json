@@ -1,0 +1,91 @@
+{
+  "bolt": "bolt",
+  "boundaries": [
+    {
+      "dof": [
+        1,
+        2,
+        3
+      ],
+      "node_set": "FIXED"
+    }
+  ],
+  "document": "model.FCStd",
+  "expected": {
+    "bolt_force_N": 20200,
+    "max_stress_mpa": 120,
+    "max_stress_mpa_note": "HISTORICAL, NOT GATED (T-257): the 120 MPa target is undocumented; no derivation exists anywhere in the repo (T-255 and its independent review searched). Do not try to hit it (T-029 stalled on it). Only bolt_force_N is gated (tests/golden/test_joint_bolt.py, beam fixture, 5 percent)."
+  },
+  "geometry": {
+    "solid_count": 4
+  },
+  "id": "joint_beam",
+  "loads": [
+    {
+      "dof": 3,
+      "magnitude": -1000,
+      "node_set": "LOAD",
+      "total": true
+    }
+  ],
+  "material": {
+    "E": 210000,
+    "density": 7.85e-9,
+    "name": "Steel",
+    "nu": 0.3
+  },
+  "mesh": {
+    "gmsh": "gmsh",
+    "order": 2,
+    "size": 2
+  },
+  "node_sets": {
+    "FIXED": {
+      "box": {
+        "x": [
+          0,
+          1
+        ]
+      }
+    },
+    "LOAD": {
+      "box": {
+        "x": [
+          119,
+          120.1
+        ]
+      }
+    }
+  },
+  "parameters": [],
+  "reaction_node_set": "FIXED",
+  "result": "result.json",
+  "workdir": "run",
+  "contacts": [],
+  "pretensions": [],
+  "tie": {
+    "master_part": "Plate_Lower",
+    "slave_part": "Plate_Upper",
+    "axis": "z",
+    "master_value": 8,
+    "slave_value": 10,
+    "tolerance": 0.1,
+    "position_tolerance": 3
+  },
+  "pretension": {
+    "part": "Bolt",
+    "axis": "z",
+    "value": 9,
+    "tolerance": 0.1,
+    "node": 1000000,
+    "preload_N": 20200,
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "mode": "beam"
+  },
+  "stress_method": "hotspot",
+  "stress_top_n": 100
+}

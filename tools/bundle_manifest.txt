@@ -1,0 +1,47 @@
+# Release bundle allowlist (relative to repo root). Every shipped file must match
+# one pattern. Historical milestone reports and retired phase artifacts are
+# deliberately absent. "dir/**" means everything under that directory.
+
+# addon code and entry points
+Mod/OptiFEM/**
+run_study.py
+worker.py
+
+# launcher
+runner/optifem-run
+runner/childcmd.py
+
+# tools used by the runner, tests, and self-test
+tools/check_s7_outputs.py
+tools/check_bundle.py
+tools/leg8h.py
+tools/leg8h_watchdog.py
+tools/stub_variant.py
+tools/make_s2_fixture.py
+tools/manual_s2_check.py
+tools/stub_retry.py
+tools/soak_wrapper.sh
+tools/soak_stub_cli.py
+
+# tests and their fixtures
+tests/__init__.py
+tests/run_tests.py
+tests/status_contract.py
+tests/*.py
+tests/unit/**
+tests/integration/**
+tests/golden/**
+tests/acceptance/**
+tests/fixtures/**
+
+# data contracts and docs referenced by tests
+schemas/**
+docs/**
+
+# runbook referenced by the operator
+RUN-S7.md
+
+# operator scripts
+run-s7.sh
+install-s7.sh
+uninstall-s7.sh

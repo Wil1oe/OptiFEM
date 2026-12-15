@@ -1,0 +1,31 @@
+#!/bin/sh
+# Headless FreeCADCmd from the extracted official AppImage in the toolchain
+# folder (T-241: /opt/toolchain/freecad, mounted read-only). Same environment
+# as the AppImage's AppRun, except that Qt stays offscreen (AppRun forces xcb)
+# and PATH is left alone, so the pinned ccx and gmsh in /opt/toolchain/bin are
+# the ones FreeCAD and the OptiFEM worker find. FreeCAD's writable state goes
+# to HOME (optifem-job sets a private one) and /tmp, never the toolchain.
+#
+# G-130 (T-249, for the next image build): PYTHONHOME is NOT exported. The
+# AppImage's Python finds its own home from the freecadcmd binary
+# (sys.prefix = $HERE/usr, proven in optifem-runner:0.2.0), and an exported
+# PYTHONHOME leaked into every system python3 that FreeCAD starts ("No module
+# named 'encodings'"). An inherited PYTHONHOME is cleared for FreeCAD too.
+# OPTIFEM_FREECAD_ENV names the FreeCAD-only variables set here, so OptiFEM
+# drops them for its python3 children (Mod/OptiFEM/core/childenv.py).
+HERE="${OPTIFEM_TOOLCHAIN_ROOT:-/opt/toolchain}/freecad"
+if [ ! -x "$HERE/usr/bin/freecadcmd" ]; then
+  echo "freecadcmd: no FreeCAD in $HERE (mount the toolchain folder at /opt/toolchain:ro)" >&2
+  exit 2
+fi
+unset PYTHONHOME
+PREFIX="$HERE/usr"
+PATH_TO_FREECAD_LIBDIR="$HERE/usr/lib"
+FONTCONFIG_FILE=/etc/fonts/fonts.conf
+FONTCONFIG_PATH=/etc/fonts
+SSL_CERT_FILE="$HERE/usr/ssl/cacert.pem"
+QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}"
+OPTIFEM_FREECAD_ENV="PREFIX PATH_TO_FREECAD_LIBDIR"
+export PREFIX PATH_TO_FREECAD_LIBDIR FONTCONFIG_FILE FONTCONFIG_PATH \
+  SSL_CERT_FILE QT_QPA_PLATFORM OPTIFEM_FREECAD_ENV
+exec "$HERE/usr/bin/freecadcmd" "$@"

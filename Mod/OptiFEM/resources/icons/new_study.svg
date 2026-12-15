@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="OptiFEM new_study">
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#1d4f3a" stroke="#0b1622" stroke-width="2"/>
+  <path d="M16 46 L16 18 L36 18 M16 32 L32 32 M44 24 L44 44 M34 34 L54 34" fill="none" stroke="#8ef0b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="32" y="43" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">NS</text>
+</svg>

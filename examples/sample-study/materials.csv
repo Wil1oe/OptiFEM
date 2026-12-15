@@ -1,0 +1,7 @@
+# optifem-units: stress=MPa density=kg/m3
+# Sample materials table. Rows are isotropic (E, nu) or orthotropic (E1..G23, E/nu blank).
+name,E,nu,E1,E2,E3,nu12,nu13,nu23,G12,G13,G23,density,yield,tensile,compressive,friction
+Aluminum 6061-T6,68900,0.33,,,,,,,,,,2700,276,310,276,
+Steel A4-70 (Bolt),193000,0.27,,,,,,,,,,8000,450,700,450,
+Hardwood (Plug),12000,0.30,,,,,,,,,,700,45,60,45,
+Sample Orthotropic Tube,,,12000,1000,1000,0.30,0.30,0.40,800,800,300,630,45,58.5,45,

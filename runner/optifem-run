@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# Canonical OptiFEM command launcher.
+#
+# FreeCAD 0.21/1.x parses every --option after the script name as its own
+# option, so "freecadcmd run_study.py --study ..." fails with
+# "unrecognised option". This launcher passes arguments to the script through
+# runpy instead, which is the same code path run_study.py __main__ uses.
+#
+# Usage: runner/optifem-run <script.py> [args...]
+set -u
+
+ROOT="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+
+if [ "$#" -lt 1 ]; then
+  echo "usage: runner/optifem-run <script.py> [args...]" >&2
+  exit 2
+fi
+
+SCRIPT="$1"; shift
+case "$SCRIPT" in
+  /*) SCRIPT_PATH="$SCRIPT" ;;
+  *)  SCRIPT_PATH="$ROOT/$SCRIPT" ;;
+esac
+
+if [ ! -f "$SCRIPT_PATH" ]; then
+  echo "optifem-run: no such script: $SCRIPT_PATH" >&2
+  exit 2
+fi
+
+# Snap installs ship freecad.cmd; older containers ship freecadcmd. The snap
+# entry point must win, otherwise the snap picks FreeCADCmd and the run reports
+# the wrong CLI. OPTIFEM_FREECAD overrides the search (absolute path or name).
+CLI=""
+if [ -n "${OPTIFEM_FREECAD:-}" ]; then
+  if [ -x "$OPTIFEM_FREECAD" ]; then
+    CLI="$OPTIFEM_FREECAD"
+  elif command -v "$OPTIFEM_FREECAD" >/dev/null 2>&1; then
+    CLI="$(command -v "$OPTIFEM_FREECAD")"
+  else
+    echo "optifem-run: OPTIFEM_FREECAD=$OPTIFEM_FREECAD is not an executable FreeCAD CLI (absolute path or name on PATH)" >&2
+    exit 3
+  fi
+else
+  for candidate in freecad.cmd freecadcmd FreeCADCmd; do
+    if command -v "$candidate" >/dev/null 2>&1; then CLI="$(command -v "$candidate")"; break; fi
+  done
+fi
+if [ -z "$CLI" ]; then
+  echo "optifem-run: no FreeCAD console binary: tried freecad.cmd, freecadcmd, FreeCADCmd; set OPTIFEM_FREECAD to an absolute path" >&2
+  exit 3
+fi
+echo "freecad: $CLI" >&2
+
+# NUL-delimited arguments avoid quoting loss and argv ambiguity with python3 -c.
+# G-130: the helper is the system python3; a FreeCAD launcher's PYTHONHOME
+# (and PYTHONPATH into its tree) must not leak into it.
+ARGS_JSON="$(printf '%s\0' "$@" | env -u PYTHONHOME -u PYTHONPATH python3 -c '
+import json, sys
+data = sys.stdin.buffer.read().split(b"\0")[:-1]
+print(json.dumps([item.decode("utf-8", "surrogateescape") for item in data]))
+')" || exit 2
+
+exec "$CLI" -c "
+import json, os, sys, traceback, runpy
+sys.path.insert(0, '$ROOT/Mod')
+for _name in [n for n in list(sys.modules) if n == 'OptiFEM' or n.startswith('OptiFEM.')]:
+    del sys.modules[_name]
+sys.argv = ['$SCRIPT_PATH'] + json.loads('''$ARGS_JSON''')
+code = 0
+try:
+    runpy.run_path('$SCRIPT_PATH', run_name='__main__')
+except SystemExit as exc:
+    if exc.code is None:
+        code = 0
+    elif isinstance(exc.code, int):
+        code = exc.code
+    else:
+        sys.stderr.write('%s\n' % (exc.code,))
+        code = 1
+except BaseException:
+    traceback.print_exc()
+    code = 1
+sys.stdout.flush()
+sys.stderr.flush()
+os._exit(code)
+"

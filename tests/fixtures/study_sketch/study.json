@@ -1,0 +1,114 @@
+{
+  "schema": "optifem/study/v1",
+  "name": "study_sketch",
+  "base_document": "model.FCStd",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa",
+    "mass": "kg"
+  },
+  "parameters": [
+    {
+      "id": "Bamboo_OD",
+      "label": "Bamboo OD",
+      "type": "continuous",
+      "min": 18,
+      "max": 22,
+      "unit": "mm",
+      "active": true,
+      "binding": {
+        "kind": "constraint",
+        "sketch": "Sketch",
+        "constraint_index": 0
+      }
+    },
+    {
+      "id": "Bamboo_Wall_Thickness",
+      "label": "Wall thickness",
+      "type": "continuous",
+      "min": 1,
+      "max": 3,
+      "unit": "mm",
+      "active": true,
+      "binding": {
+        "kind": "constraint",
+        "sketch": "Sketch",
+        "constraint_index": 1
+      }
+    }
+  ],
+  "couplings": [],
+  "parts": [
+    {
+      "name": "Block",
+      "role": "structure",
+      "material": "Steel",
+      "mesh": {
+        "size": 8,
+        "order": 1
+      }
+    }
+  ],
+  "materials_file": "materials.csv",
+  "loads": [
+    {
+      "name": "top",
+      "node_set": "LOAD",
+      "dof": 3,
+      "magnitude": -100,
+      "total": true
+    }
+  ],
+  "bolts": [],
+  "contacts": {
+    "pairs": [],
+    "overrides": []
+  },
+  "constraints": [
+    {
+      "node_set": "FIXED",
+      "dof": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "objective": {},
+  "solver": {
+    "timeout_s": 300
+  },
+  "optimization": {},
+  "output": {},
+  "material": {
+    "name": "Steel",
+    "E": 210000,
+    "nu": 0.3,
+    "density": 7.85e-9
+  },
+  "mesh": {
+    "size": 8,
+    "order": 1
+  },
+  "node_sets": {
+    "FIXED": {
+      "box": {
+        "z": [
+          -0.1,
+          0.1
+        ]
+      }
+    },
+    "LOAD": {
+      "box": {
+        "z": [
+          19.9,
+          20.1
+        ]
+      }
+    }
+  },
+  "reaction_node_set": "FIXED",
+  "expected": {}
+}

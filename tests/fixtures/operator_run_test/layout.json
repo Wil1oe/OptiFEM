@@ -1,0 +1,6223 @@
+{
+ "dirs": [
+  "campaign",
+  "doe",
+  "export",
+  "history",
+  "pilot-20261111-004718-b53a",
+  "pilot-20261111-101816-613a",
+  "pilot-20261113-111544-979b",
+  "pilot-20261113-162042-0acb",
+  "pilot-20261114-010156-33e9",
+  "report",
+  "verify"
+ ],
+ "optimization": {
+  "candidates": 24,
+  "chosen": {
+   "feasible": true,
+   "g_disp": -0.915888535625123,
+   "g_stress": -0.08925934749753106,
+   "margin_disp_mm": 3.434582008594211,
+   "margin_stress_mpa": 2.0083353186944493,
+   "mass_kg": 0.14042353481181158,
+   "mass_source": "cad",
+   "max_displacement_mm": 0.3154179914057889,
+   "max_stress_mpa": 20.49166468130555,
+   "mesh": {
+    "elements": 126491,
+    "fallback_reason": "",
+    "mesh_order": 1,
+    "nodes": 26939
+   },
+   "peak_rss": 3202973696,
+   "values": {
+    "Bamboo_OD": 51.844611143002155,
+    "Bamboo_Wall_Thickness": 7.5439563664875955,
+    "FuzzyTolerance": null,
+    "Length": null,
+    "Pad001.FuzzyTolerance": null,
+    "Pad001.Length": null
+   }
+  },
+  "constraints": {
+   "max_displacement_mm": 3.75,
+   "max_stress_mpa": 22.5
+  },
+  "doe": {
+   "bounds": [
+    [
+     45.0,
+     90.0
+    ],
+    [
+     5.0,
+     15.0
+    ]
+   ],
+   "d": 2,
+   "n": 24,
+   "parameters": [
+    "Bamboo_OD",
+    "Bamboo_Wall_Thickness"
+   ],
+   "sample_hash": "2e178ac96f02805871ceaad80fabf54ca847f1f49fab73fe2edbe9279cefa8df",
+   "seed": 0
+  },
+  "fea": {
+   "doe_failed": 0,
+   "doe_ok": 24,
+   "doe_runs": 24,
+   "infill": [],
+   "verify_ok": 1,
+   "verify_runs": 1
+  },
+  "feasible_count": 18,
+  "knee": {
+   "distance": 0.0,
+   "index": 0
+  },
+  "mesh": {
+   "order": 1,
+   "size": 3.0
+  },
+  "mesh_source": "study",
+  "note": "selection=direct: no surrogate, no R2 gate; the chosen point is the lightest measured feasible DOE row, re-solved on the verification mesh",
+  "pareto": [
+   {
+    "feasible": true,
+    "g_disp": -0.915888535625123,
+    "g_stress": -0.08925934749753106,
+    "margin_disp_mm": 3.434582008594211,
+    "margin_stress_mpa": 2.0083353186944493,
+    "mass_kg": 0.14042353481181158,
+    "mass_source": "cad",
+    "max_displacement_mm": 0.3154179914057889,
+    "max_stress_mpa": 20.49166468130555,
+    "mesh": {
+     "elements": 126491,
+     "fallback_reason": "",
+     "mesh_order": 1,
+     "nodes": 26939
+    },
+    "peak_rss": 3202973696,
+    "values": {
+     "Bamboo_OD": 51.844611143002155,
+     "Bamboo_Wall_Thickness": 7.5439563664875955,
+     "FuzzyTolerance": null,
+     "Length": null,
+     "Pad001.FuzzyTolerance": null,
+     "Pad001.Length": null
+    }
+   }
+  ],
+  "resources": {
+   "disk_free_end": 14312026112,
+   "disk_free_start": 14533951488,
+   "peak_rss_bytes": 3202973696,
+   "wall_s": 1644.96
+  },
+  "schema": "optifem/optimization/v1",
+  "selection_mode": "direct",
+  "selection_source": "study",
+  "status": "passed",
+  "study": "{study_dir}/study.json",
+  "threads": {
+   "cores": 12,
+   "recommended_max": 10,
+   "threads_per_worker": 2,
+   "total_threads": 8,
+   "verify_rule": "min(cores - 2, threads x workers), at least 1",
+   "verify_threads": 8,
+   "workers": 4
+  },
+  "timeout_s": 1800,
+  "timeout_source": "cli",
+  "verify_mesh": {
+   "order": 1,
+   "size": 2.0
+  },
+  "verify_mesh_fallback": false,
+  "verify_retried": [],
+  "workdir": "{workdir}"
+ },
+ "source": "operator run-test after the 2026-11-14 full chain (export failed with 'missing result for run 20261111-004718-b53a:1'); captured read-only for T-229",
+ "stores": [
+  {
+   "path": "doe",
+   "rows": [
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "92abe9e1569063e24a9c6ac113b584ddabe5b8c525c7166c7702d45fde72854d",
+     "parameters": {
+      "Bamboo_OD": 62.31661552054992,
+      "Bamboo_Wall_Thickness": 5.360453680090346,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4455,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1362
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.20678476151533992,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.10813036101377818,
+       "max_stress_mpa": 6.693475974606933
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/92abe9e1569063e2/run/result.json",
+     "run_id": 1,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.8290815353393555
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "ea803dc04ef26f80d4abc94560e7c5d0172da43fb0a4e797661f31d41becd8f2",
+     "parameters": {
+      "Bamboo_OD": 85.95239539136476,
+      "Bamboo_Wall_Thickness": 10.886194777140055,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6401,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1871
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3881954604063895,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06754723784940507,
+       "max_stress_mpa": 3.4713355178082566
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/ea803dc04ef26f80/run/result.json",
+     "run_id": 2,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.582819700241089
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c3157395e8970a2f0cc20a00a8920e611c65f06132ad97f60355ae6828529a52",
+     "parameters": {
+      "Bamboo_OD": 47.393200912298546,
+      "Bamboo_Wall_Thickness": 9.769756847131237,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2154,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 745
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.11540332052205828,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.6357127180526122,
+       "max_stress_mpa": 27.482237655283363
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c3157395e8970a2f/run/result.json",
+     "run_id": 3,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.1132256984710693
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c70fd8c77c8915cdf4ba7026ececab723468011544be0c25114f82709829879b",
+     "parameters": {
+      "Bamboo_OD": 51.388644446034235,
+      "Bamboo_Wall_Thickness": 7.509660987033685,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2883,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 962
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.13793872414642838,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.24026117652886098,
+       "max_stress_mpa": 14.495602018115706
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c70fd8c77c8915cd/run/result.json",
+     "run_id": 4,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.013012647628784
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "410bbf5d70a03ae1352cbefe55e5fd5b96e8451d47bf89284ecae1d9af3c50fe",
+     "parameters": {
+      "Bamboo_OD": 69.80960369675057,
+      "Bamboo_Wall_Thickness": 6.935287344096198,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4869,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1486
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.25833882911333406,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07134591508684221,
+       "max_stress_mpa": 6.006749091667701
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/410bbf5d70a03ae1/run/result.json",
+     "run_id": 5,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.830482244491577
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c815b3c649c9c509f087c16b3cfd461fb89e0730fc0956dfb79b916be00077a9",
+     "parameters": {
+      "Bamboo_OD": 54.581426791273024,
+      "Bamboo_Wall_Thickness": 11.583045307009986,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2740,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 926
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.15283360442308905,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.4130237704559388,
+       "max_stress_mpa": 20.34398197901993
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c815b3c649c9c509/run/result.json",
+     "run_id": 6,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.870203733444214
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "0bfaf554769a1347a5dcfd00d6e901a3f14c6342d1ccb4d507fc81e59e238fe3",
+     "parameters": {
+      "Bamboo_OD": 89.04121429391753,
+      "Bamboo_Wall_Thickness": 5.8133475783139135,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 7892,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 2221
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.42524310586846525,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07085870976790895,
+       "max_stress_mpa": 2.760905899101002
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/0bfaf554769a1347/run/result.json",
+     "run_id": 7,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.380742073059082
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "73e3eff6134e483249d3307fbab7d5cc4160bdd0400913c62d8fd5db56b123e1",
+     "parameters": {
+      "Bamboo_OD": 61.17182616266608,
+      "Bamboo_Wall_Thickness": 14.425921462096799,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3648,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1101
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.19089698095974178,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.36823017884797277,
+       "max_stress_mpa": 20.08612448643134
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/73e3eff6134e4832/run/result.json",
+     "run_id": 8,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.071629762649536
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "e8da59a9e00129f579a74933e9446faa2ae920641af5795d548341d8b3d1cc1d",
+     "parameters": {
+      "Bamboo_OD": 68.63682591789801,
+      "Bamboo_Wall_Thickness": 7.915489097225814,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4669,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1413
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2484317095913151,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08826434629561644,
+       "max_stress_mpa": 5.923980051221398
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/e8da59a9e00129f5/run/result.json",
+     "run_id": 9,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.379638433456421
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "1d7cd5e2a010d24d540f99a777d1738e44d987cbbbdc498290ecddbe2ca16fc0",
+     "parameters": {
+      "Bamboo_OD": 57.94697505563221,
+      "Bamboo_Wall_Thickness": 5.539889929653721,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3923,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1218
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.17822287226114297,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.13959988068460374,
+       "max_stress_mpa": 7.298574431162638
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/1d7cd5e2a010d24d/run/result.json",
+     "run_id": 10,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.919283628463745
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "6e32e7bcd179ea2b222439cc0beb15a933efe76d663cf5810e2edb24fdf5e17a",
+     "parameters": {
+      "Bamboo_OD": 52.96645148682906,
+      "Bamboo_Wall_Thickness": 12.287814493762944,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2542,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 870
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.1432450840104578,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.4899737889785636,
+       "max_stress_mpa": 28.489417903948127
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/6e32e7bcd179ea2b/run/result.json",
+     "run_id": 11,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.164257764816284
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "2c96f209e6313cb75b2c8924f80f0bb5e5fd3dd64bc04dc819e5ba4d5d8e73d0",
+     "parameters": {
+      "Bamboo_OD": 89.50731734762708,
+      "Bamboo_Wall_Thickness": 13.833428857980063,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 7108,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 2009
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.4174375281009512,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.05691173164600512,
+       "max_stress_mpa": 3.8830700400387617
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/2c96f209e6313cb7/run/result.json",
+     "run_id": 12,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 5.029413938522339
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "1d39504b5ce6fe49c7473799aa05f830e806dfbfda47811dc7157f263d1f769b",
+     "parameters": {
+      "Bamboo_OD": 50.37189615905114,
+      "Bamboo_Wall_Thickness": 8.279297968393257,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2671,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 897
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.1318330354448973,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.34324899675687565,
+       "max_stress_mpa": 17.19581184566658
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/1d39504b5ce6fe49/run/result.json",
+     "run_id": 13,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.1177804470062256
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "37c18ed682d6433551ad887fdfb2c1e2c44ad0d824ac949700e080be38131924",
+     "parameters": {
+      "Bamboo_OD": 50.04268539623826,
+      "Bamboo_Wall_Thickness": 7.063909798352045,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2871,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 952
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.13100298099639812,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.2538587974017763,
+       "max_stress_mpa": 16.086503969591053
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/37c18ed682d64335/run/result.json",
+     "run_id": 14,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.8168115615844727
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "4711ae0a52cfd2ddcd87b6d68e54428dd7a36d545f31aefee52b03def9b5484d",
+     "parameters": {
+      "Bamboo_OD": 76.17066688850983,
+      "Bamboo_Wall_Thickness": 7.14613009429595,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5775,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1700
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3081326709254768,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07019449418011643,
+       "max_stress_mpa": 3.9375512359425873
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/4711ae0a52cfd2dd/run/result.json",
+     "run_id": 15,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.018807888031006
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "e07e2f045f8703d6874b1c01c38a37dc4a6eb6171c5897730a303bcda260a5fe",
+     "parameters": {
+      "Bamboo_OD": 48.99811507509224,
+      "Bamboo_Wall_Thickness": 9.026575110832436,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2664,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 891
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.12405717313686543,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.4015075754433313,
+       "max_stress_mpa": 22.340330125709805
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/e07e2f045f8703d6/run/result.json",
+     "run_id": 16,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.868260383605957
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "876ced2dbbd79fa04231e112b7a6c77899f33f2b111a1883be3029bf2dcb109e",
+     "parameters": {
+      "Bamboo_OD": 83.8058370472096,
+      "Bamboo_Wall_Thickness": 8.949342787782019,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6292,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1832
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.37140035794651893,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.04947178599186004,
+       "max_stress_mpa": 6.068431568154328
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/876ced2dbbd79fa0/run/result.json",
+     "run_id": 17,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.379106283187866
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "93b7bc701ad9809ec955fab8e98b4e317c2571f2df1c0f24743b6828cd6ae9ec",
+     "parameters": {
+      "Bamboo_OD": 49.41311992938547,
+      "Bamboo_Wall_Thickness": 5.94429900170951,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2873,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 949
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.12855474323747137,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.21149007108071077,
+       "max_stress_mpa": 13.21901423674838
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/93b7bc701ad9809e/run/result.json",
+     "run_id": 18,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.668473958969116
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "19bce3fee63801e3f7033f6848ec83b78336c05923027165ae82bc2109f894be",
+     "parameters": {
+      "Bamboo_OD": 87.53178917427596,
+      "Bamboo_Wall_Thickness": 10.399477937912334,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6842,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1982
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.40359034457911164,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.05995722674486288,
+       "max_stress_mpa": 3.0761699943401157
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/19bce3fee63801e3/run/result.json",
+     "run_id": 19,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.772481679916382
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "e924b71c69cb3ec63d51a54817cafa0460f7f9b3d3984e3efc013dca03d64d35",
+     "parameters": {
+      "Bamboo_OD": 54.239598224057694,
+      "Bamboo_Wall_Thickness": 5.03977237291315,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3580,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1143
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.15628843453864497,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.1432777158287359,
+       "max_stress_mpa": 8.915856972656693
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/e924b71c69cb3ec6/run/result.json",
+     "run_id": 20,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.9174814224243164
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c39020e6b8ae6e2f8248e4cb1d21cfceb9816856c6ad43886d7e7e28326fcc53",
+     "parameters": {
+      "Bamboo_OD": 87.15565297810002,
+      "Bamboo_Wall_Thickness": 7.42974433501049,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 7187,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 2073
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.40459153506988577,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.04647722026398921,
+       "max_stress_mpa": 2.8187499288433355
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c39020e6b8ae6e2f/run/result.json",
+     "run_id": 21,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 5.734914541244507
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "1e09746766bdae00dd4990cd1129428341514c4d09ad4437a45438c894fbf523",
+     "parameters": {
+      "Bamboo_OD": 80.21012467185042,
+      "Bamboo_Wall_Thickness": 9.686877788667706,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5636,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1701
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3386859029845587,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.04616250039909125,
+       "max_stress_mpa": 4.306685906522674
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/1e09746766bdae00/run/result.json",
+     "run_id": 22,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.883359670639038
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "6afb18553a8984fa815783c6a27d104b173a2312c2fb04ec93b8329943e4449e",
+     "parameters": {
+      "Bamboo_OD": 75.81047583612953,
+      "Bamboo_Wall_Thickness": 7.268874010632956,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5730,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1695
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3050139397197434,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06908853444406604,
+       "max_stress_mpa": 5.120116631442702
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/6afb18553a8984fa/run/result.json",
+     "run_id": 23,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.22833251953125
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "eae6f3eefa7fd9ec3f808361d31ac754f2617cac9da4309e28756ea896763082",
+     "parameters": {
+      "Bamboo_OD": 76.84097996654276,
+      "Bamboo_Wall_Thickness": 10.675576576956207,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5113,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1568
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3090853001895261,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.062217238158427605,
+       "max_stress_mpa": 6.069012146680463
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/eae6f3eefa7fd9ec/run/result.json",
+     "run_id": 24,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.829570055007935
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "ad775d4a932097ff26899b61fb0b094f314226a3b560fee966f22b3949794950",
+     "parameters": {
+      "Bamboo_OD": 63.73496540152718,
+      "Bamboo_Wall_Thickness": 11.398190457960915,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3712,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1197
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.21020943100043302,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.19284348789513325,
+       "max_stress_mpa": 10.533494130444138
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/ad775d4a932097ff/run/result.json",
+     "run_id": 25,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.2656657695770264
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c6cf6459b5168a8214d8602ee05c972175d8e059db264cbe258b756328264ab1",
+     "parameters": {
+      "Bamboo_OD": 46.88189358045252,
+      "Bamboo_Wall_Thickness": 6.237242594361645,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2607,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 873
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.11526153224731278,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.32968471472855837,
+       "max_stress_mpa": 16.61929195284341
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c6cf6459b5168a82/run/result.json",
+     "run_id": 26,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.2717182636260986
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "bbbc11aeeb1687aca74edf9c47eaacded00bfbe2b61ea457996968119712e58d",
+     "parameters": {
+      "Bamboo_OD": 57.12358129230262,
+      "Bamboo_Wall_Thickness": 14.175709882522384,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3417,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1024
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.1660099113518291,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.49447202661534856,
+       "max_stress_mpa": 26.51759741167095
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/bbbc11aeeb1687ac/run/result.json",
+     "run_id": 27,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.6164872646331787
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "3bbe080d87c6c583340bce2c4581f78254f25ac689f53bd494bf274dd5095b38",
+     "parameters": {
+      "Bamboo_OD": 71.2411851750311,
+      "Bamboo_Wall_Thickness": 8.19879362051186,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4939,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1488
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2676629471285626,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08085961004676934,
+       "max_stress_mpa": 4.904164637747031
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/3bbe080d87c6c583/run/result.json",
+     "run_id": 28,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.077603101730347
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "8806cac2345af5a6c9b67c76f51d69b16265ac89cae98b542ce171b258f7b0c6",
+     "parameters": {
+      "Bamboo_OD": 78.72994227169264,
+      "Bamboo_Wall_Thickness": 10.81137027330262,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5438,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1634
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3246271050626358,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07813177236387256,
+       "max_stress_mpa": 4.335091755905312
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/8806cac2345af5a6/run/result.json",
+     "run_id": 29,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.427908420562744
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "7e434310d69696e288b79df71f0706abbe6da03b7e78dd6bc6758c9b0fcdba6d",
+     "parameters": {
+      "Bamboo_OD": 74.132233130734,
+      "Bamboo_Wall_Thickness": 14.666582956220427,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5256,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1508
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2829559761624899,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.13168472838495424,
+       "max_stress_mpa": 9.3349810257861
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/7e434310d69696e2/run/result.json",
+     "run_id": 30,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.4712653160095215
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "0180a60a06398bf0adf7aac38f10b9736ea28e66bc28e967181299f1b4daf5dc",
+     "parameters": {
+      "Bamboo_OD": 56.23716975647951,
+      "Bamboo_Wall_Thickness": 9.825238200493732,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3190,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1046
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.16384592930469896,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.2184064394038097,
+       "max_stress_mpa": 14.904868136213082
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/0180a60a06398bf0/run/result.json",
+     "run_id": 31,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.1123530864715576
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "de231d9bf359191ec7c1ee53ae816dc9a102fc8212bddc0e12e194b44854fc39",
+     "parameters": {
+      "Bamboo_OD": 66.04215729174399,
+      "Bamboo_Wall_Thickness": 13.207983248202714,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3912,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1202
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.22444349781970577,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.14877799589697394,
+       "max_stress_mpa": 11.648774604713005
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/de231d9bf359191e/run/result.json",
+     "run_id": 32,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.3128769397735596
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c56002acc73078076a01063b768dcad4dee44fb9d37a2d940c1ec894485eb9fb",
+     "parameters": {
+      "Bamboo_OD": 65.07298773166082,
+      "Bamboo_Wall_Thickness": 9.919305046028715,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3901,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1235
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.22077239804708695,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.11801756393407085,
+       "max_stress_mpa": 8.14964121075628
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c56002acc7307807/run/result.json",
+     "run_id": 33,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.873905897140503
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "e9a6af58fb70b9cd248b942116564c290df281251dda89610f76c3a2bde9432b",
+     "parameters": {
+      "Bamboo_OD": 70.06874433928492,
+      "Bamboo_Wall_Thickness": 8.787740411508809,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4697,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1445
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2580782407817559,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07435696157193353,
+       "max_stress_mpa": 6.234526594385816
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/e9a6af58fb70b9cd/run/result.json",
+     "run_id": 34,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.969233989715576
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "b898750ba6e37d54753f45386345f7da03f6269db15e369a084dd42e088596bb",
+     "parameters": {
+      "Bamboo_OD": 82.60892480608092,
+      "Bamboo_Wall_Thickness": 5.668484178354623,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6922,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1968
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3655907603462978,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.05637323989786732,
+       "max_stress_mpa": 6.699630146670262
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/b898750ba6e37d54/run/result.json",
+     "run_id": 35,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.570495367050171
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "e3b540f35fd1030b2466c59b48579c890f15b92a7cc1eff0588f8b73a2124d5d",
+     "parameters": {
+      "Bamboo_OD": 77.25088152127421,
+      "Bamboo_Wall_Thickness": 10.473063539961476,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5276,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1620
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.31271145880722884,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08242801032844904,
+       "max_stress_mpa": 4.977451910543459
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/e3b540f35fd1030b/run/result.json",
+     "run_id": 36,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.8225529193878174
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "1ce0619cc47c9c8cbd42921e1626087fadf55c9131c06441a2f97e862d94f209",
+     "parameters": {
+      "Bamboo_OD": 73.5579047623985,
+      "Bamboo_Wall_Thickness": 6.470063923493808,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5515,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1627
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.28792682642021383,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.05751462388299953,
+       "max_stress_mpa": 4.484829940109436
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/1ce0619cc47c9c8c/run/result.json",
+     "run_id": 37,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.981755018234253
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "e7155e99a8630f7d49ddb4c4f1740385d85082eac88833e7a673792bee55a404",
+     "parameters": {
+      "Bamboo_OD": 52.15599856513701,
+      "Bamboo_Wall_Thickness": 13.896557062566593,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2614,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 830
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.13786132187933564,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.8580169372101929,
+       "max_stress_mpa": 39.09602663511978
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/e7155e99a8630f7d/run/result.json",
+     "run_id": 38,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.3651318550109863
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "a17355753b996f72e40421d81cef831b0ca1878f79ddcc61faf9978a5cdae630",
+     "parameters": {
+      "Bamboo_OD": 59.3151255035729,
+      "Bamboo_Wall_Thickness": 13.437531321886137,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3367,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1043
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.17987063302126802,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.3873786706281368,
+       "max_stress_mpa": 19.25160626488156
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/a17355753b996f72/run/result.json",
+     "run_id": 39,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.1141834259033203
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "d6889380a7cd27e98e0caf9d273579e28699a61395320198b6de44c7dd4c0fb1",
+     "parameters": {
+      "Bamboo_OD": 46.14504038858181,
+      "Bamboo_Wall_Thickness": 6.431706325661187,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2634,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 891
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.11145086343405188,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.32767213136416545,
+       "max_stress_mpa": 18.109896174506442
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/d6889380a7cd27e9/run/result.json",
+     "run_id": 40,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.070237874984741
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "1dbc09729425eabdc582737e1fbadd81654bd3ce1058f91b209d9608222607d8",
+     "parameters": {
+      "Bamboo_OD": 61.84266436686617,
+      "Bamboo_Wall_Thickness": 12.484570407524402,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3201,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1072
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.1967124346530816,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.20964778961531552,
+       "max_stress_mpa": 13.505594332703318
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/1dbc09729425eabd/run/result.json",
+     "run_id": 41,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.364487409591675
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c465bad25fab69640e45816a9d732d59d43ebadd9bcaf47721d4937a32e734c4",
+     "parameters": {
+      "Bamboo_OD": 65.17523939586958,
+      "Bamboo_Wall_Thickness": 10.951972049908354,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3640,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1174
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.22047617154715307,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.15051479358326378,
+       "max_stress_mpa": 8.418073821965658
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c465bad25fab6964/run/result.json",
+     "run_id": 42,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.073430776596069
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "ec9de1f85645ae45b68c58f21093f4222a20efcfe2ac28de90ff85ff7859bab2",
+     "parameters": {
+      "Bamboo_OD": 53.311877904214015,
+      "Bamboo_Wall_Thickness": 5.1774776842986245,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3370,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1077
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.150775185759329,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.16673714077772234,
+       "max_stress_mpa": 8.875319634347099
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/ec9de1f85645ae45/run/result.json",
+     "run_id": 43,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.6210479736328125
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "f4dba673f3dc649e9ed9ded310b7f41479b87d148c165921cab70b67bd193988",
+     "parameters": {
+      "Bamboo_OD": 78.10048745950735,
+      "Bamboo_Wall_Thickness": 14.773031571707774,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5899,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1671
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3147741942283386,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08657387966654607,
+       "max_stress_mpa": 6.714964790430029
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/f4dba673f3dc649e/run/result.json",
+     "run_id": 44,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.780523300170898
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "ef8bf2e334e78d953136debee44927b9bef85dc3ecadbd72092e7a654bf38da0",
+     "parameters": {
+      "Bamboo_OD": 58.138296264896965,
+      "Bamboo_Wall_Thickness": 8.435607116965812,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3439,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1116
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.17660830546625553,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.15470649346459928,
+       "max_stress_mpa": 10.790983534472055
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/ef8bf2e334e78d95/run/result.json",
+     "run_id": 45,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.4169163703918457
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "3cdf771359f896b9737d5e4d7b8eca9cbbf7f9f66902f02df5b0db16cc5cd5f9",
+     "parameters": {
+      "Bamboo_OD": 84.24338426851254,
+      "Bamboo_Wall_Thickness": 8.733728183580077,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6577,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1930
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.37567234285742446,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.055217204788543944,
+       "max_stress_mpa": 3.7011596385570993
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/3cdf771359f896b9/run/result.json",
+     "run_id": 46,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.827986240386963
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "5e62fc5ef2f40649cc3d3799189e8b2e3cc8bc2e47e9f8ce91d76a53e582b6ae",
+     "parameters": {
+      "Bamboo_OD": 53.444996123214175,
+      "Bamboo_Wall_Thickness": 6.0858444255670845,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3395,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1091
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.15069871299087967,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.1659068903999469,
+       "max_stress_mpa": 10.508311993739765
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/5e62fc5ef2f40649/run/result.json",
+     "run_id": 47,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.3152339458465576
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "2cdd96ba304c84c66539ea3d589f60b6a35277be6c29f65f5ecdcd3aec4d4f05",
+     "parameters": {
+      "Bamboo_OD": 79.10528953235458,
+      "Bamboo_Wall_Thickness": 13.122884240469755,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5436,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1605
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3249904190357332,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06397125514759235,
+       "max_stress_mpa": 6.265836158770533
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/2cdd96ba304c84c6/run/result.json",
+     "run_id": 48,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.2183969020843506
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "779650c99f936688fdd121eabac83769e2753f2c71ed63a68ca588d9d6779f90",
+     "parameters": {
+      "Bamboo_OD": 46.6466056515291,
+      "Bamboo_Wall_Thickness": 14.163956708838787,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2332,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 727
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.10950892042085911,
+       "mass_source": "cad",
+       "max_displacement_mm": 2.4326595821086436,
+       "max_stress_mpa": 95.89076256349618
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/779650c99f936688/run/result.json",
+     "run_id": 49,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.011066198348999
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "5d6f162fc009755a960d9901982c897b946f3b7e62f265f88e5cfc6c01580ee2",
+     "parameters": {
+      "Bamboo_OD": 45.904267603498596,
+      "Bamboo_Wall_Thickness": 9.323299685333392,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2147,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 748
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.10834927042467118,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.6204758918461619,
+       "max_stress_mpa": 29.381107042413362
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/5d6f162fc009755a/run/result.json",
+     "run_id": 50,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.567075729370117
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "757ce629e65b2accd1cb023eaa6138a750f4766dceb8f2cd51a9340605e1135e",
+     "parameters": {
+      "Bamboo_OD": 71.74972617033941,
+      "Bamboo_Wall_Thickness": 10.18265068110249,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4683,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1459
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2692407545424001,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07556765497187008,
+       "max_stress_mpa": 5.629913359551076
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/757ce629e65b2acc/run/result.json",
+     "run_id": 51,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.781170845031738
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "2a4cf1f8e9b45a94f7574c3ca3ce9a792d89f31634659fb281c29c99ab42649a",
+     "parameters": {
+      "Bamboo_OD": 56.6443674748183,
+      "Bamboo_Wall_Thickness": 11.866024757049288,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2808,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 949
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.16471634161791418,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.3606002411927291,
+       "max_stress_mpa": 17.482162432238315
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/2a4cf1f8e9b45a94/run/result.json",
+     "run_id": 52,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 1.9129817485809326
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "fef5e11c9d2f3ea8e2ea0db762ce725cc55b474106087bdf0c11c342fac53a97",
+     "parameters": {
+      "Bamboo_OD": 75.03126094160957,
+      "Bamboo_Wall_Thickness": 8.591265319996745,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5200,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1578
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2969557521290677,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06232655709679462,
+       "max_stress_mpa": 4.448808817047287
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/fef5e11c9d2f3ea8/run/result.json",
+     "run_id": 53,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.732181072235107
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "3bf0c2009727cf1a0852394b1a69ee0899eaa9f0b7ad772fbfd3957b64a09345",
+     "parameters": {
+      "Bamboo_OD": 55.005145302564436,
+      "Bamboo_Wall_Thickness": 7.381644400114279,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3181,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1035
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.1586084162661865,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.18058349771245016,
+       "max_stress_mpa": 10.875061022593805
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/3bf0c2009727cf1a/run/result.json",
+     "run_id": 54,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.0645623207092285
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "b0fd18d813b91011603d38d8ba8b783998c0119baf8041d58fdc1f8f0343bedf",
+     "parameters": {
+      "Bamboo_OD": 67.23295253060056,
+      "Bamboo_Wall_Thickness": 8.510580058964779,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4434,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1368
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2375244894084897,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07954010015871303,
+       "max_stress_mpa": 6.32270303530806
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/b0fd18d813b91011/run/result.json",
+     "run_id": 55,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.8712239265441895
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "69df1b4592c813f3b194d0cb597e0942cde1ec907de3ff7c9e2d23191dfce956",
+     "parameters": {
+      "Bamboo_OD": 45.452841600367535,
+      "Bamboo_Wall_Thickness": 9.093117109997351,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2112,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 731
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.10631134314629961,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.6346019506029271,
+       "max_stress_mpa": 30.000820883378694
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/69df1b4592c813f3/run/result.json",
+     "run_id": 56,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.4676320552825928
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "4d83911553ab31859c379eeb69a0ff36d89d8ae8353524134fc885fe9e041f2d",
+     "parameters": {
+      "Bamboo_OD": 48.07604617604459,
+      "Bamboo_Wall_Thickness": 14.975797111456611,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2409,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 747
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.11616962615154201,
+       "mass_source": "cad",
+       "max_displacement_mm": 2.6920707183200983,
+       "max_stress_mpa": 91.82036264021995
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/4d83911553ab3185/run/result.json",
+     "run_id": 57,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.1152255535125732
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "64f907d271bf1298f95636ed9f3540e4c7cbdee89d43cb9c7e26352f1c1fe280",
+     "parameters": {
+      "Bamboo_OD": 85.43384277804887,
+      "Bamboo_Wall_Thickness": 11.309446331860364,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6061,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1798
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.38284495773447397,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.044413897228633294,
+       "max_stress_mpa": 4.2956243338097995
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/64f907d271bf1298/run/result.json",
+     "run_id": 58,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.9706532955169678
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "4a43e863072330b86d5dd5dce27efda83028a7b30039bef61130c363d701e8c4",
+     "parameters": {
+      "Bamboo_OD": 66.20703549098172,
+      "Bamboo_Wall_Thickness": 14.488942203482637,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4129,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1232
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2245095799693163,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.251953071798122,
+       "max_stress_mpa": 13.511645680759468
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/4a43e863072330b8/run/result.json",
+     "run_id": 59,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.5749478340148926
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "7874de29079effae6975890731f7dcb5e760ecf7d12149eb446d21a4af7bc49d",
+     "parameters": {
+      "Bamboo_OD": 55.72880546280899,
+      "Bamboo_Wall_Thickness": 12.332435461073402,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2736,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 926
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.15897547465803843,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.3801303296851817,
+       "max_stress_mpa": 22.00343328209657
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/7874de29079effae/run/result.json",
+     "run_id": 60,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.666071653366089
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "9b8b0aa12d8a059fe37a3098cfd6622615d32e298179e13330494e69cfc040b5",
+     "parameters": {
+      "Bamboo_OD": 57.29337629457062,
+      "Bamboo_Wall_Thickness": 13.341014688895605,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3405,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1045
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.16757163546971438,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.3803993103996064,
+       "max_stress_mpa": 23.212006274058346
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/9b8b0aa12d8a059f/run/result.json",
+     "run_id": 61,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.5665206909179688
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "58c17bfd69044c38418a47dde35e141e59f3844215fd1a4917f4c51da295b6b8",
+     "parameters": {
+      "Bamboo_OD": 68.9646350183603,
+      "Bamboo_Wall_Thickness": 5.257934058668437,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5147,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1547
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.25411512346299,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07143406784903125,
+       "max_stress_mpa": 6.606926152704406
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/58c17bfd69044c38/run/result.json",
+     "run_id": 62,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.3219618797302246
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "98ab1d2a54f1d4f857b6cb566d5163723fa4a5ae3b8383b5e784f5d5c5c1dc7d",
+     "parameters": {
+      "Bamboo_OD": 62.4789050423473,
+      "Bamboo_Wall_Thickness": 6.607139542514888,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4293,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1320
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.20649427668616682,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.12666974548164908,
+       "max_stress_mpa": 6.440390496392125
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/98ab1d2a54f1d4f8/run/result.json",
+     "run_id": 63,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.3745100498199463
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "45b82a9fa659d696cf9209dd4d12dda17d0b6d01d698b4619895e2a03ea91dfa",
+     "parameters": {
+      "Bamboo_OD": 83.24349518663098,
+      "Bamboo_Wall_Thickness": 13.585805983642755,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6186,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1790
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3601565804615263,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08293254113771206,
+       "max_stress_mpa": 4.479771014654221
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/45b82a9fa659d696/run/result.json",
+     "run_id": 64,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.7181503772735596
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "042d94f57d556493876cacd7139c21f12a2daf10cc9331ebef54fa16e7a65ae8",
+     "parameters": {
+      "Bamboo_OD": 68.22847992289371,
+      "Bamboo_Wall_Thickness": 6.831906286832373,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4824,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1475
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.24670457851585925,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07032938835685976,
+       "max_stress_mpa": 5.329976680293826
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/042d94f57d556493/run/result.json",
+     "run_id": 65,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.428664445877075
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "29c097df281fc58bf3a2872d4d2e0bec7dd7fdac2001a32d97701bc9ed86fb04",
+     "parameters": {
+      "Bamboo_OD": 80.0670519262091,
+      "Bamboo_Wall_Thickness": 9.17944694376834,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5843,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1758
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3381386054349662,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06100770339685166,
+       "max_stress_mpa": 3.9183193730454136
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/29c097df281fc58b/run/result.json",
+     "run_id": 66,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.5238306522369385
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "211a5739341101231e69c6e8bf4a42b1a2b7f3963a3bcb1bcf91c5597e2896e0",
+     "parameters": {
+      "Bamboo_OD": 86.5127231025029,
+      "Bamboo_Wall_Thickness": 12.076434261453837,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6003,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1789
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.39171080697034816,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06499436168599519,
+       "max_stress_mpa": 3.2998132938821265
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/211a573934110123/run/result.json",
+     "run_id": 67,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.7259652614593506
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "99d3bb48c2e0abfabb506d2869d8984cf837bd3fff9a9bb55deceafc365a212c",
+     "parameters": {
+      "Bamboo_OD": 87.79144744426463,
+      "Bamboo_Wall_Thickness": 13.300421921674483,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6573,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1903
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.40194505526796437,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.04935812069994604,
+       "max_stress_mpa": 4.217033329232316
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/99d3bb48c2e0abfa/run/result.json",
+     "run_id": 68,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.834346771240234
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "7271acc00c6945fd4688044d3221ae032a49abe888d00ecc348b8c41f5107a50",
+     "parameters": {
+      "Bamboo_OD": 63.94354516063167,
+      "Bamboo_Wall_Thickness": 9.56497722483258,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3802,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1222
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2133540035540508,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.13094329970820806,
+       "max_stress_mpa": 9.017907333428472
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/7271acc00c6945fd/run/result.json",
+     "run_id": 69,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.6186888217926025
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "226a3d0bfcfd91e25285c103fa9a8530e4890aca397178a52ad299eeb6f5d60d",
+     "parameters": {
+      "Bamboo_OD": 73.97724420514261,
+      "Bamboo_Wall_Thickness": 12.905916795027474,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4409,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1377
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.28354067900469776,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.09596798439380709,
+       "max_stress_mpa": 6.848713878489196
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/226a3d0bfcfd91e2/run/result.json",
+     "run_id": 70,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.076688051223755
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "6fc44d32a17b13f6b3e22f788299a6a5e2a4ccaa5d2c7c5bf4fcc95118f57a01",
+     "parameters": {
+      "Bamboo_OD": 50.91867490425926,
+      "Bamboo_Wall_Thickness": 11.206595838221194,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2438,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 833
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.13275487736745825,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.5461786677594522,
+       "max_stress_mpa": 26.59973621278414
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/6fc44d32a17b13f6/run/result.json",
+     "run_id": 71,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.8201513290405273
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "0ad7898e83e135a947f5c8f2316fd9b42a134ce21b54a1eaa22c1a45ad1c1be2",
+     "parameters": {
+      "Bamboo_OD": 60.449567645014426,
+      "Bamboo_Wall_Thickness": 11.879189398010897,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3144,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1047
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.18820902065013212,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.21009396600402402,
+       "max_stress_mpa": 13.915306692451951
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/0ad7898e83e135a9/run/result.json",
+     "run_id": 72,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 1.9630694389343262
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "d3f725d2e9a17a5954ab7aaafd850e948468597f0f724272e9f5eec83c2cd615",
+     "parameters": {
+      "Bamboo_OD": 88.29815831769923,
+      "Bamboo_Wall_Thickness": 12.678279877512267,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6085,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1813
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.407554961654958,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.03713441212638891,
+       "max_stress_mpa": 4.042136669514003
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/d3f725d2e9a17a59/run/result.json",
+     "run_id": 73,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.782989025115967
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "ed4859f90255683ae438134400c55a9aea4dc4196d7c855ac41bfc6205390b43",
+     "parameters": {
+      "Bamboo_OD": 66.82153664555685,
+      "Bamboo_Wall_Thickness": 5.475940193152433,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4881,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1484
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.23809529757903933,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07837689475578884,
+       "max_stress_mpa": 6.839572529964282
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/ed4859f90255683a/run/result.json",
+     "run_id": 74,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.78135085105896
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "90c5786cb9d45a78c6df67824951bc6b07687b8ba794a364a7fab8d60d1936db",
+     "parameters": {
+      "Bamboo_OD": 72.46590196950618,
+      "Bamboo_Wall_Thickness": 14.044370543976083,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4950,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1450
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.27066208084751225,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.12258004482864453,
+       "max_stress_mpa": 8.867466819540882
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/90c5786cb9d45a78/run/result.json",
+     "run_id": 75,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.8168833255767822
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "8a8e25214563b93c9fd3fef40ee22887035b863873ac0b582b2bb1ebedf347a6",
+     "parameters": {
+      "Bamboo_OD": 51.960136503878935,
+      "Bamboo_Wall_Thickness": 14.326266715986911,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2644,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 836
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.13657573371197942,
+       "mass_source": "cad",
+       "max_displacement_mm": 1.0568525048397672,
+       "max_stress_mpa": 47.7898847042424
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/8a8e25214563b93c/run/result.json",
+     "run_id": 76,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.867424964904785
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "366a8545971d0131fdafb5914c49924c9eafc781bd19f1ed3ced12938cf5bdf1",
+     "parameters": {
+      "Bamboo_OD": 79.28694072102493,
+      "Bamboo_Wall_Thickness": 9.459712926600437,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5629,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1700
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.33108777899885317,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.046181792031627575,
+       "max_stress_mpa": 4.097632904763242
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/366a8545971d0131/run/result.json",
+     "run_id": 77,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.376080513000488
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "35da742663417c8716a4d9481df68328e1231f8f4513bf8e7b2ed2d5c3a5cbc3",
+     "parameters": {
+      "Bamboo_OD": 63.00305172035068,
+      "Bamboo_Wall_Thickness": 12.603855238861717,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3257,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1078
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.20425900291565674,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.19477234380831482,
+       "max_stress_mpa": 13.627492939110141
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/35da742663417c87/run/result.json",
+     "run_id": 78,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.321287155151367
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "4bf52af7872783428de91e578b0c2c7bdc71cfd970187a8a5c8d7e87cf2d79f1",
+     "parameters": {
+      "Bamboo_OD": 84.8015432632792,
+      "Bamboo_Wall_Thickness": 14.828182792850821,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6713,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1876
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.37254493541184763,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.0725531222188956,
+       "max_stress_mpa": 4.9971105544503
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/4bf52af787278342/run/result.json",
+     "run_id": 79,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 5.281509160995483
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "45aec5688e8f3b5cf675a1bfac8b6ee752a83ab59b3a32a74af7974d24527376",
+     "parameters": {
+      "Bamboo_OD": 59.55143760401634,
+      "Bamboo_Wall_Thickness": 6.267814733335487,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3926,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1232
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.18762765333192877,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.14394565420313357,
+       "max_stress_mpa": 7.190184412805975
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/45aec5688e8f3b5c/run/result.json",
+     "run_id": 80,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.3688695430755615
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "2c2224b1c08e16bc4d57023b641aadcefe8d2048859f1f4e56199f8a3da9e017",
+     "parameters": {
+      "Bamboo_OD": 85.22939356883508,
+      "Bamboo_Wall_Thickness": 13.686632791609782,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6307,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1817
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.37782869930378726,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06887982570201524,
+       "max_stress_mpa": 4.401547307100915
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/2c2224b1c08e16bc/run/result.json",
+     "run_id": 81,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 5.5354650020599365
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "fc5c1c445dec61595ce649faaf3001098d48742d3258d1905131cac99e14f018",
+     "parameters": {
+      "Bamboo_OD": 67.69471126751776,
+      "Bamboo_Wall_Thickness": 8.099276040611008,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4522,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1394
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.24132547560547823,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08531625277407581,
+       "max_stress_mpa": 6.149376715987323
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/fc5c1c445dec6159/run/result.json",
+     "run_id": 82,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.976341485977173
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "bef8426bd58224b6d855f84313752bf4f1a6a217c12f3c0a33a7a6d3112d7eda",
+     "parameters": {
+      "Bamboo_OD": 81.48272061809911,
+      "Bamboo_Wall_Thickness": 11.712419680401908,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5463,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1649
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3470512298313266,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.052966286124134815,
+       "max_stress_mpa": 4.564119226594357
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/bef8426bd58224b6/run/result.json",
+     "run_id": 83,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.221451997756958
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "472c0e567b881f018ff2527bd9a084dbe514f02f1d8945626f523128dfb161f2",
+     "parameters": {
+      "Bamboo_OD": 80.62966620037841,
+      "Bamboo_Wall_Thickness": 7.769622928065543,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6097,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1780
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3449699273559058,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.051185546387334774,
+       "max_stress_mpa": 4.692999549244189
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/472c0e567b881f01/run/result.json",
+     "run_id": 84,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.677012920379639
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c92bbe3edd3a0c3b9d317e7a1c8f34201c9313a33b9efc52e802dabe75ba3978",
+     "parameters": {
+      "Bamboo_OD": 48.45236538644919,
+      "Bamboo_Wall_Thickness": 11.054933174158508,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 2249,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 787
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.11997607932287152,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.6742178232605914,
+       "max_stress_mpa": 35.57461373527087
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c92bbe3edd3a0c3b/run/result.json",
+     "run_id": 85,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.6655447483062744
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "9140aecabe695075726457b461b8589e22ad0441f7e379a2104e396fd8917661",
+     "parameters": {
+      "Bamboo_OD": 74.56810782992139,
+      "Bamboo_Wall_Thickness": 10.596471199055623,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4835,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1491
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2907918859111587,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08930251494517788,
+       "max_stress_mpa": 5.1450440558214305
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/9140aecabe695075/run/result.json",
+     "run_id": 86,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.872929811477661
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "5096592282263ea787ba8fc9f87675897dfb3d5c057316b0a2ed4c535f82a0aa",
+     "parameters": {
+      "Bamboo_OD": 77.6496630826578,
+      "Bamboo_Wall_Thickness": 12.945841916861092,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5113,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1531
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.31306665089169183,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07008574529584868,
+       "max_stress_mpa": 6.138896472093693
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/5096592282263ea7/run/result.json",
+     "run_id": 87,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.021532773971558
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "e680e903bdad533b78eaa42cd58f6fc071f2dfedeee28a47a14287519988f31a",
+     "parameters": {
+      "Bamboo_OD": 81.69086676496855,
+      "Bamboo_Wall_Thickness": 10.228189329208753,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5893,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1780
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.35081512782871854,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06694116346321148,
+       "max_stress_mpa": 4.066811040227834
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/e680e903bdad533b/run/result.json",
+     "run_id": 88,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.528028249740601
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "630523f6156e9924912df16a33b7bcac095d29a507c84c6a46391bdfe18fc519",
+     "parameters": {
+      "Bamboo_OD": 72.98561815812178,
+      "Bamboo_Wall_Thickness": 7.694057291519083,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5169,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1568
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.28181424089397583,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07184431026998868,
+       "max_stress_mpa": 4.427835531309788
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/630523f6156e9924/run/result.json",
+     "run_id": 89,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.6715309619903564
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "458a5ed2ccdfba8eff3d0bdf6f9c3c7d001295f4a322c2f42cb2a7e1b07eda6a",
+     "parameters": {
+      "Bamboo_OD": 70.7549069188791,
+      "Bamboo_Wall_Thickness": 11.517126335533394,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4183,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1322
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2602299064682646,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.11493390607163101,
+       "max_stress_mpa": 7.250079118066991
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/458a5ed2ccdfba8e/run/result.json",
+     "run_id": 90,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.8755974769592285
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "a30bc2b662011bdaa04a67d235314553c79e8109815bb4e2feb12024364141e2",
+     "parameters": {
+      "Bamboo_OD": 58.65319551668496,
+      "Bamboo_Wall_Thickness": 5.883801973161068,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3913,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1234
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.18230681298754786,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.1269360678217582,
+       "max_stress_mpa": 7.552981955520496
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/a30bc2b662011bda/run/result.json",
+     "run_id": 91,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.4196083545684814
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "c495ba4bea61467d0852ecc5420ab94e7d4c4f7f1630186ee556f835fbdc9795",
+     "parameters": {
+      "Bamboo_OD": 64.62411482596912,
+      "Bamboo_Wall_Thickness": 10.093627475546718,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3828,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1224
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.21749861950753321,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.12296633361191224,
+       "max_stress_mpa": 8.380350909078036
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c495ba4bea61467d/run/result.json",
+     "run_id": 92,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.314520835876465
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "8ee134f2671ce4b8b8ecf9831224042644a28a7d8825422cbe63bd19a5f637c3",
+     "parameters": {
+      "Bamboo_OD": 71.27787382106266,
+      "Bamboo_Wall_Thickness": 12.092292962089687,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4240,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1321
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2635781848110994,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.10673107322165182,
+       "max_stress_mpa": 6.996836439464769
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/8ee134f2671ce4b8/run/result.json",
+     "run_id": 93,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.724574327468872
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "5288a2f063ff7847dd3c83c4ce3b8fd5d1385c1d166d7ece1ad1d1edc3a29dcc",
+     "parameters": {
+      "Bamboo_OD": 60.64723617577073,
+      "Bamboo_Wall_Thickness": 7.989182755243842,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3666,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1167
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.19296184616190817,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.12758052474461024,
+       "max_stress_mpa": 8.201566477443146
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/5288a2f063ff7847/run/result.json",
+     "run_id": 94,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.6180222034454346
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "dd9512b952f7fb034f6e66a6d58702f726c865dcb63423b2a6044bb9edc73848",
+     "parameters": {
+      "Bamboo_OD": 82.23270659117746,
+      "Bamboo_Wall_Thickness": 12.742498155183814,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5518,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1675
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.35229965665783514,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06877044659347796,
+       "max_stress_mpa": 4.474855382611517
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/dd9512b952f7fb03/run/result.json",
+     "run_id": 95,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.5707895755767822
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "69b2a4aef999c016489d02b20803ed0499269b78aec386df2e19eb96f588c9ad",
+     "parameters": {
+      "Bamboo_OD": 89.76039822507818,
+      "Bamboo_Wall_Thickness": 6.684938515623446,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 7733,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 2182
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.4307399318578211,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.037887211841296654,
+       "max_stress_mpa": 3.840169713993053
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/69b2a4aef999c016/run/result.json",
+     "run_id": 96,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 3.975022792816162
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "df5c9fd57cfab14f14dc775c7492a8ffc05b19c1842e961c57da30a47abf0765",
+     "parameters": {
+      "Bamboo_OD": 47.44349030492184,
+      "Bamboo_Wall_Thickness": 7.163173441258389,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/df5c9fd57cfab14f/run/result.json",
+     "run_id": 97,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 150.4773941040039
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "7ac785a02d97065b17d8f7ba45139b5583169257450fa1e3fa2f7b05b62aeb8f",
+     "parameters": {
+      "Bamboo_OD": 85.22530854277622,
+      "Bamboo_Wall_Thickness": 9.917651733806053,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/7ac785a02d97065b/run/result.json",
+     "run_id": 98,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 150.47467732429504
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "262125893b23b3d6966496753ebbcce499277efe606848714aba1eb7dd4a9933",
+     "parameters": {
+      "Bamboo_OD": 58.37632818233843,
+      "Bamboo_Wall_Thickness": 11.746384969190501,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/262125893b23b3d6/run/result.json",
+     "run_id": 99,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 150.47368693351746
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "2b3e3c179a70fe2d1d18f6a248a742d752214a8f606189448500fcf8bb021450",
+     "parameters": {
+      "Bamboo_OD": 77.63083684958838,
+      "Bamboo_Wall_Thickness": 13.36731359056813,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/2b3e3c179a70fe2d/run/result.json",
+     "run_id": 100,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 150.4721782207489
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "a4d9ba1e17cf606fb404ccc58a8bdbe162fddd11be7952e792a2fdcaaf28b610",
+     "parameters": {
+      "Bamboo_OD": 75.38147857626778,
+      "Bamboo_Wall_Thickness": 11.189677905952946,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/a4d9ba1e17cf606f/run/result.json",
+     "run_id": 101,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 110.34169220924377
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "e63b21dcb7b6cb8b8f8ac6ed069c0a7b847fd59d0d901ba3fee9c4dd63022016",
+     "parameters": {
+      "Bamboo_OD": 88.61683751332848,
+      "Bamboo_Wall_Thickness": 10.775534790074028,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/e63b21dcb7b6cb8b/run/result.json",
+     "run_id": 102,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 110.3336980342865
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "e0a72bfa7097ea0db2239723998be7d8a301049f81c86cbd1f1f86504a1d2b23",
+     "parameters": {
+      "Bamboo_OD": 87.65693376118135,
+      "Bamboo_Wall_Thickness": 11.615223790173577,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/e0a72bfa7097ea0d/run/result.json",
+     "run_id": 103,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 110.32891893386841
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "66d46a7780763f32ad7fdabb4e55537cd4f85966d93fa4da7607f96d2e23e88a",
+     "parameters": {
+      "Bamboo_OD": 73.65076642122382,
+      "Bamboo_Wall_Thickness": 14.779962383066163,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/66d46a7780763f32/run/result.json",
+     "run_id": 104,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 110.32601284980774
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "9388442454d57f48be0dcbe17f633595a0a647b53a208109fcf4dda15f62492d",
+     "parameters": {
+      "Bamboo_OD": 83.40973307705931,
+      "Bamboo_Wall_Thickness": 5.947520161922383,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/9388442454d57f48/run/result.json",
+     "run_id": 105,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 5.6857476234436035
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "6de912257b123f0c1a01c066cf92cec66b1fb81f5328611940d83c54de9d3856",
+     "parameters": {
+      "Bamboo_OD": 67.46388224962732,
+      "Bamboo_Wall_Thickness": 7.502954928584653,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/6de912257b123f0c/run/result.json",
+     "run_id": 106,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 5.690013885498047
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "f31dd8be25e0ba17b248adb5b5f9b4f1f16938203d2c8e721edc5c91439ea561",
+     "parameters": {
+      "Bamboo_OD": 50.5531072381196,
+      "Bamboo_Wall_Thickness": 12.352383706489562,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/f31dd8be25e0ba17/run/result.json",
+     "run_id": 107,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 8.248322010040283
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "fe4a378a865aa71e29a7ebcd95191915817bd01235f32ca9fa2429e596a5b331",
+     "parameters": {
+      "Bamboo_OD": 68.85898113895037,
+      "Bamboo_Wall_Thickness": 5.299962243128622,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/fe4a378a865aa71e/run/result.json",
+     "run_id": 108,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 5.685272455215454
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "978338fb281a0cdb10c212217fda55f3ce00e0c91f6a3d20a27eca92572d4b84",
+     "parameters": {
+      "Bamboo_OD": 64.76480035415143,
+      "Bamboo_Wall_Thickness": 7.014820506875115,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/978338fb281a0cdb/run/result.json",
+     "run_id": 109,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 2.5674614906311035
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "7f0c8217d3fa05081ba506c4bff5cfcc9e99ed421de095befa4ef58052306b44",
+     "parameters": {
+      "Bamboo_OD": 51.14417100758507,
+      "Bamboo_Wall_Thickness": 13.867449094735226,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/7f0c8217d3fa0508/run/result.json",
+     "run_id": 110,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 2.565239906311035
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "999d366ff4071b6ffc0a7afc14ff6907129d68031fc4c9ba9e0f8fb16f04a59f",
+     "parameters": {
+      "Bamboo_OD": 52.801222516453365,
+      "Bamboo_Wall_Thickness": 13.006340902984572,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/999d366ff4071b6f/run/result.json",
+     "run_id": 111,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 2.569570302963257
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "72a59fb462c757a660f905a7d72f03029df11041dd7600174bd89b2cc0e4af73",
+     "parameters": {
+      "Bamboo_OD": 56.19361014978025,
+      "Bamboo_Wall_Thickness": 8.183054741694411,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/72a59fb462c757a6/run/result.json",
+     "run_id": 112,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 1.6645030975341797
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "ed85f7146cb8390a5e4710349cf197f128b9c406b3a0b256f74aadc922bde683",
+     "parameters": {
+      "Bamboo_OD": 60.96762859790228,
+      "Bamboo_Wall_Thickness": 9.085439513810421,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/ed85f7146cb8390a/run/result.json",
+     "run_id": 113,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 1.6648097038269043
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "8e5ca60ca4c1a498d0ce345bbf2a9bbd93ceb7f3f7e93a1a73b24b742e40ed32",
+     "parameters": {
+      "Bamboo_OD": 45.217248023382695,
+      "Bamboo_Wall_Thickness": 9.568196197018738,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/8e5ca60ca4c1a498/run/result.json",
+     "run_id": 114,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 1.6102173328399658
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "fd99e97e2a93a390fca3ef29a8df23a701d0c6bc56f25f983723278ac26ee88c",
+     "parameters": {
+      "Bamboo_OD": 63.04404329163282,
+      "Bamboo_Wall_Thickness": 10.062718679342158,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "MeshError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/fd99e97e2a93a390/run/result.json",
+     "run_id": 115,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 1.6112616062164307
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "5bdf6a1cf5aa4833ac05c0c9f2772138ff699067908da31b09dfce4ce0e716f6",
+     "parameters": {
+      "Bamboo_OD": 72.70628083939181,
+      "Bamboo_Wall_Thickness": 5.617588495083057,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/5bdf6a1cf5aa4833/run/result.json",
+     "run_id": 116,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 29.77895736694336
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "8e721a057db9cca6141fcde541fcd6302c80721c2ec78e3b280d547cfb71d96c",
+     "parameters": {
+      "Bamboo_OD": 79.89938118947445,
+      "Bamboo_Wall_Thickness": 14.539464942581738,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/8e721a057db9cca6/run/result.json",
+     "run_id": 117,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 29.774073362350464
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "0a2608b5c835ed7ba6a85bc85a6031df3706ec61bf81afda8d705db0ede569b7",
+     "parameters": {
+      "Bamboo_OD": 71.09493319648294,
+      "Bamboo_Wall_Thickness": 12.6761320445606,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/0a2608b5c835ed7b/run/result.json",
+     "run_id": 118,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 29.722856283187866
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "08571c7d0c449dbeb0ecd3f8fc949831f4d0369334b1ff4f48111e427c6daef6",
+     "parameters": {
+      "Bamboo_OD": 56.32423664374538,
+      "Bamboo_Wall_Thickness": 6.495625859201686,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/doe/variants/08571c7d0c449dbe/run/result.json",
+     "run_id": 119,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 29.73267936706543
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "57c26077835c994409708246543f02790b9b2a5deec5caaa3874311c281d58f7",
+     "parameters": {
+      "Bamboo_OD": 81.61610486861254,
+      "Bamboo_Wall_Thickness": 8.343537782288902,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 160412,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 33077
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3527736268788382,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07861165160316942,
+       "max_stress_mpa": 4.190314891628585
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/57c26077835c9944/run/result.json",
+     "run_id": 120,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 376.1802499294281
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "1fa915f828c8502785fecac2ed0071065d6d15f1ccdf6d852a2ca26ffeae17dd",
+     "parameters": {
+      "Bamboo_OD": 78.80309938339775,
+      "Bamboo_Wall_Thickness": 10.168563266592303,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 89638,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 19251
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3260607050330619,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07507006195253083,
+       "max_stress_mpa": 5.312060951502951
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/1fa915f828c85027/run/result.json",
+     "run_id": 121,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 362.9983445729995
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "4eae5a0668a0c7a7bbeed31362207768f7d9962c99baaae397ae1517c533738a",
+     "parameters": {
+      "Bamboo_OD": 52.73303114343668,
+      "Bamboo_Wall_Thickness": 13.832713768545522,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 41335,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 9193
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.14104758694603103,
+       "mass_source": "cad",
+       "max_displacement_mm": 1.0237140290612992,
+       "max_stress_mpa": 51.50669863139076
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/4eae5a0668a0c7a7/run/result.json",
+     "run_id": 122,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 66.73955712099996
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "13b4ea78daf3d77016b917aef9d526da3a00e34ea4fc094160d344ad0461fcc0",
+     "parameters": {
+      "Bamboo_OD": 85.63242077755055,
+      "Bamboo_Wall_Thickness": 7.1211471023413,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 102560,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 22148
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.39085282657178366,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.050102507965804274,
+       "max_stress_mpa": 3.3214841996570623
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/13b4ea78daf3d770/run/result.json",
+     "run_id": 123,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 486.8817372750018
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "3a410975eb20b14cb776be0b74abf7880f46a42f905ab54bac0cf56f3585b396",
+     "parameters": {
+      "Bamboo_OD": 64.96348033420172,
+      "Bamboo_Wall_Thickness": 11.075138494161187,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 60422,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 13461
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.21889579362888117,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.17649582669289945,
+       "max_stress_mpa": 11.711975701660839
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/3a410975eb20b14c/run/result.json",
+     "run_id": 124,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 164.10083547400063
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "c5b1bc74ad4c6f9cb806924fc06a97c6b360c2843e29c8d603427777723200aa",
+     "parameters": {
+      "Bamboo_OD": 66.77884708402735,
+      "Bamboo_Wall_Thickness": 11.79112338867455,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 63463,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 14084
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.23091077675683433,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.18415252339904012,
+       "max_stress_mpa": 11.685263857135139
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c5b1bc74ad4c6f9c/run/result.json",
+     "run_id": 125,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 151.7779950860022
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "c2375d0a9eb95f6b2df2c91791eb801f7f13067590535ad837bb9c571d523835",
+     "parameters": {
+      "Bamboo_OD": 49.469395414241035,
+      "Bamboo_Wall_Thickness": 8.196664532481817,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 36151,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 8611
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.12710342844137615,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.40991728503676245,
+       "max_stress_mpa": 23.418537410144996
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/c2375d0a9eb95f6b/run/result.json",
+     "run_id": 126,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 81.94212983500256
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "737fda2832dcd31aff473a260b2441da1f4f3a1fc3473c78c3303ca758706302",
+     "parameters": {
+      "Bamboo_OD": 88.11976862960478,
+      "Bamboo_Wall_Thickness": 10.499798101653422,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 109375,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 23114
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.40898566436229894,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.05904892403404743,
+       "max_stress_mpa": 3.8266435557266267
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/737fda2832dcd31a/run/result.json",
+     "run_id": 127,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 559.5667258920002
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "f4f7c9ab61195dbb611e2a89b25449ecf97415d0158425561f50530de606c36b",
+     "parameters": {
+      "Bamboo_OD": 58.089066260205435,
+      "Bamboo_Wall_Thickness": 13.309213796044373,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 48572,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 10776
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.17240762320872935,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.48258145797717883,
+       "max_stress_mpa": 27.538810807404246
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/f4f7c9ab61195dbb/run/result.json",
+     "run_id": 128,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 112.13988401900133
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "02488d8d17de63d56a0f4cc12f59ba962631a8706ea70181fbde335f9ce37871",
+     "parameters": {
+      "Bamboo_OD": 89.4103912209013,
+      "Bamboo_Wall_Thickness": 8.485462570102012,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 113260,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 23955
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.4244040908312308,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06311995224723765,
+       "max_stress_mpa": 3.073221337359104
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/02488d8d17de63d5/run/result.json",
+     "run_id": 129,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 463.58217589700143
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "53876f5c945bad389bbb6b8257c250d87aae89c129b8f8df5d18d1f6bf08caaf",
+     "parameters": {
+      "Bamboo_OD": 51.844611143002155,
+      "Bamboo_Wall_Thickness": 7.5439563664875955,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 39844,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 9448
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.14042353481181158,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.29349529071619207,
+       "max_stress_mpa": 17.695252333160415
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/53876f5c945bad38/run/result.json",
+     "run_id": 130,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 100.00310665899815
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "86fcab9814283b65dbf719e226874295a23e78c4d8b7c56137a0c4181eff0175",
+     "parameters": {
+      "Bamboo_OD": 83.79083761982051,
+      "Bamboo_Wall_Thickness": 9.845461729808212,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 102147,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 21657
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.36998424724105267,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.056335358993530246,
+       "max_stress_mpa": 4.322807040371924
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/86fcab9814283b65/run/result.json",
+     "run_id": 131,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 448.6922893640003
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "956f0797646ac3b35375d60a5d8320dab2e91b6e40161225bf9148575fcb90c6",
+     "parameters": {
+      "Bamboo_OD": 60.72922766996082,
+      "Bamboo_Wall_Thickness": 6.219647730444945,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 55508,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 12800
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.19530487156255158,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.1503576815786839,
+       "max_stress_mpa": 8.571515293835626
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/956f0797646ac3b3/run/result.json",
+     "run_id": 132,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 144.66585904800013
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "93277f28937e3ede8fa9cb2ecd5fe2f0e0cad00402f1f62e7ea42f5278173786",
+     "parameters": {
+      "Bamboo_OD": 45.253305946917024,
+      "Bamboo_Wall_Thickness": 6.850157147798243,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 31041,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 7670
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.10680191844670958,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.5024589367797468,
+       "max_stress_mpa": 26.930020971229954
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/93277f28937e3ede/run/result.json",
+     "run_id": 133,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 60.79433187899849
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "6595e067b8db52fa72ddaef86af778f54604da24803a5c325ba6f1ac40be2f64",
+     "parameters": {
+      "Bamboo_OD": 76.3527906378639,
+      "Bamboo_Wall_Thickness": 9.147746039037807,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 85367,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 18459
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3069875698053831,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07608584072810815,
+       "max_stress_mpa": 5.455374151697987
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/6595e067b8db52fa/run/result.json",
+     "run_id": 134,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 333.4169281180002
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "5a1ccf76ea98a3cf827226300d8457dfc82019a9c580e4273aedbcba1a414a98",
+     "parameters": {
+      "Bamboo_OD": 68.48503935464198,
+      "Bamboo_Wall_Thickness": 5.208289922369853,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 69230,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 15602
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.25060976311882865,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.10694091420737332,
+       "max_stress_mpa": 5.477958200757935
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/5a1ccf76ea98a3cf/run/result.json",
+     "run_id": 135,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 201.58705135700075
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "7921f8f28fdb61071bdb2391ffb4cda1bcd4b2891ecce2bfab351b7529983be4",
+     "parameters": {
+      "Bamboo_OD": 81.20670351667303,
+      "Bamboo_Wall_Thickness": 5.593845260353781,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 95941,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 20942
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3532516288683785,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06191891396552585,
+       "max_stress_mpa": 3.9882295732043396
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/7921f8f28fdb6107/run/result.json",
+     "run_id": 136,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 439.6408748219983
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "2444d53a4d75ce2dfcc0c824832a5744195c2508ed5092a7db001fe159955dea",
+     "parameters": {
+      "Bamboo_OD": 70.2859412978096,
+      "Bamboo_Wall_Thickness": 12.758422271673075,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 69714,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 15145
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.25545629555248656,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.16150461489057366,
+       "max_stress_mpa": 10.786096644713714
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/2444d53a4d75ce2d/run/result.json",
+     "run_id": 137,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 193.8459195889991
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "e058806ec1dba3b50e0c358190c01b4c0dd075d9a4f5111c55e29eb777fc218a",
+     "parameters": {
+      "Bamboo_OD": 59.79278968940437,
+      "Bamboo_Wall_Thickness": 12.497956877181386,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 51290,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 11491
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.18355693869018813,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.34506735511755166,
+       "max_stress_mpa": 20.54144897931088
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/e058806ec1dba3b5/run/result.json",
+     "run_id": 138,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 130.69089571299992
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "a45563d4bc584f6d3fec99a9c8962b06027b6158a80a6627deb0d8bd4ed8fdec",
+     "parameters": {
+      "Bamboo_OD": 56.12633159241797,
+      "Bamboo_Wall_Thickness": 14.562059864557403,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 45979,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 10125
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.15987897810408205,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.7845402092755737,
+       "max_stress_mpa": 41.0329377306107
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/a45563d4bc584f6d/run/result.json",
+     "run_id": 139,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 101.99935081400326
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "3b4827ed57ea88779fbe98f85427fc11006726085adc3def6a8129c875a8f786",
+     "parameters": {
+      "Bamboo_OD": 77.54586599382951,
+      "Bamboo_Wall_Thickness": 13.525018808045456,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 84924,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 18022
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.3115600409894336,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.10219178165109513,
+       "max_stress_mpa": 8.068883532128313
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/3b4827ed57ea8877/run/result.json",
+     "run_id": 140,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 297.1093922950022
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "8cfb3bd9375538ad25e9fb4016bb6ba2e35dbd00f5ba0d6b99b4a6336037067c",
+     "parameters": {
+      "Bamboo_OD": 72.3216184326183,
+      "Bamboo_Wall_Thickness": 6.565720352211788,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 74395,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 16663
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2780628205284357,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.07980236451760263,
+       "max_stress_mpa": 5.1812921163701375
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/8cfb3bd9375538ad/run/result.json",
+     "run_id": 141,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 255.77051437599948
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "4f6845abb3a0e7609aa8b52c1b1dcfa63ab5bac8c00a5f4716f3f3401297f9ff",
+     "parameters": {
+      "Bamboo_OD": 62.47850510826739,
+      "Bamboo_Wall_Thickness": 9.37392612311984,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 58018,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 12947
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.20366245920176063,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.18014551086504205,
+       "max_stress_mpa": 11.763722165584696
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/4f6845abb3a0e760/run/result.json",
+     "run_id": 142,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 147.3654092689976
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "b3eaa3032e3606bea132c059bb01de9d7a7918cbfb5c503305c3e0bd502ba156",
+     "parameters": {
+      "Bamboo_OD": 47.989312556624434,
+      "Bamboo_Wall_Thickness": 14.803880066748654,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 33855,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 7574
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.11580895396669083,
+       "mass_source": "cad",
+       "max_displacement_mm": 2.7867762414743362,
+       "max_stress_mpa": 122.1175363193992
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/b3eaa3032e3606be/run/result.json",
+     "run_id": 143,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 59.445576505000645
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "05edd730ea88299a64d63c8df228efb9c98ca8b8d014379dfeec3e6a937ffb04",
+     "parameters": {
+      "Bamboo_OD": 73.75858354782588,
+      "Bamboo_Wall_Thickness": 11.577410708630753,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 76084,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 16624
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2832663275685709,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.1037641711979351,
+       "max_stress_mpa": 7.779515960417655
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/doe/variants/05edd730ea88299a/run/result.json",
+     "run_id": 144,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 174.40639209299843
+    }
+   ]
+  },
+  {
+   "path": "history/20261111-004718-b53a",
+   "rows": [
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "77348e86379cdc9253a27be3a333c363daf0ddd3e396bf22e0917b94fcae7512",
+     "parameters": {
+      "Bamboo_OD": 69.77775452315858,
+      "Bamboo_Wall_Thickness": 12.16228968532516,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3999,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1276
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.25227369500486013,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.11755033933209594,
+       "max_stress_mpa": 8.879657828958274
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/variants/77348e86379cdc92/run/result.json",
+     "run_id": 1,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.6666183471679688
+    },
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "38024cbe0ca34c9db6a4d259c15782c661e8008a2fecc3c4531fa1afddc239ac",
+     "parameters": {
+      "Bamboo_OD": 74.83113408419396,
+      "Bamboo_Wall_Thickness": 9.604979914894301,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 5071,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1554
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2940821468442006,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06100791885845968,
+       "max_stress_mpa": 5.456332085407926
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/variants/38024cbe0ca34c9d/run/result.json",
+     "run_id": 2,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 5.129523515701294
+    },
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "182cff7693998c1da66883e95400c3d28ec54b920ba716f8eed098b4620e9b9a",
+     "parameters": {
+      "Bamboo_OD": 66.98313497922376,
+      "Bamboo_Wall_Thickness": 8.042714794317229,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 4390,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1359
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.2362467294984832,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08647722391993685,
+       "max_stress_mpa": 6.207840769472861
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/variants/182cff7693998c1d/run/result.json",
+     "run_id": 3,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.47841739654541
+    },
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "8efc5948ca57ae7c0c26bc3ed2714dca47f438629d0b951d418fde2beea616aa",
+     "parameters": {
+      "Bamboo_OD": 80.33533787474833,
+      "Bamboo_Wall_Thickness": 7.391263816547372,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6041,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1789
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.34295784209735974,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.05544288482116731,
+       "max_stress_mpa": 6.8772615749565675
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/variants/8efc5948ca57ae7c/run/result.json",
+     "run_id": 4,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.829888343811035
+    },
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "48beef74d95fe002adf441b5d220d63b701d203a3f776ffde9ab471ef566f38b",
+     "parameters": {
+      "Bamboo_OD": 87.21386356397281,
+      "Bamboo_Wall_Thickness": 10.763608716804752,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6338,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1887
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.4000797841411113,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.04279410069927863,
+       "max_stress_mpa": 3.286244974226563
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/variants/48beef74d95fe002/run/result.json",
+     "run_id": 5,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 5.431229114532471
+    },
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "4d2f6995035ebac8fce5b6183490e4fd4e14e67522941422b0027613bfe9c798",
+     "parameters": {
+      "Bamboo_OD": 58.930857867107,
+      "Bamboo_Wall_Thickness": 14.340178394315892,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3380,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1022
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.1768676987796374,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.42850635303808504,
+       "max_stress_mpa": 22.544046730447263
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/variants/4d2f6995035ebac8/run/result.json",
+     "run_id": 6,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.6126575469970703
+    },
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "1cf03ff0bd33b056f20e2d9a24af8d15d3368506a9d205e2304bf4bb5b2990cd",
+     "parameters": {
+      "Bamboo_OD": 48.28152397193455,
+      "Bamboo_Wall_Thickness": 12.625876510085458,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 1991,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 706
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.11825916275343239,
+       "mass_source": "cad",
+       "max_displacement_mm": 1.0147405620780974,
+       "max_stress_mpa": 46.9426269604658
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/variants/1cf03ff0bd33b056/run/result.json",
+     "run_id": 7,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 2.4663686752319336
+    },
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 8.0
+     },
+     "param_hash": "a8a525d5cf80476a41a5064c8ad7eb2b5dc2e7edf840b31fea1ef9e6c61fb1c1",
+     "parameters": {
+      "Bamboo_OD": 55.0338670633206,
+      "Bamboo_Wall_Thickness": 6.1235478599599915,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 3417,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1094
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.1599264855261199,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.15731254372457046,
+       "max_stress_mpa": 9.612650362449214
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/variants/a8a525d5cf80476a/run/result.json",
+     "run_id": 8,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 4.275614023208618
+    }
+   ]
+  },
+  {
+   "path": "history/20261111-101816-613a",
+   "rows": []
+  },
+  {
+   "path": "history/20261113-111544-979b",
+   "rows": []
+  },
+  {
+   "path": "pilot-20261111-004718-b53a",
+   "rows": [
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 2.5
+     },
+     "param_hash": "3ec218d7cfcbe57fb79e180efdd5814417b7c08f5922e4bd80c6b029fe3b025b",
+     "parameters": {
+      "Bamboo_OD": 82.99898331862717,
+      "Bamboo_Wall_Thickness": 12.579544029403024,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 163255,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 33113
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.35925254119572253,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08754985466942439,
+       "max_stress_mpa": 5.777645690651815
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/pilot-20261111-004718-b53a/variants/3ec218d7cfcbe57f/run/result.json",
+     "run_id": 1,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 380.44946360588074
+    }
+   ]
+  },
+  {
+   "path": "pilot-20261111-101816-613a",
+   "rows": [
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "3ec218d7cfcbe57fb79e180efdd5814417b7c08f5922e4bd80c6b029fe3b025b",
+     "parameters": {
+      "Bamboo_OD": 82.99898331862717,
+      "Bamboo_Wall_Thickness": 12.579544029403024,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 96168,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 20434
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.35925254119572253,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08645482651152225,
+       "max_stress_mpa": 5.5015077501935155
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/pilot-20261111-101816-613a/variants/3ec218d7cfcbe57f/run/result.json",
+     "run_id": 1,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 262.722758769989
+    }
+   ]
+  },
+  {
+   "path": "pilot-20261113-111544-979b",
+   "rows": [
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 4.0
+     },
+     "param_hash": "3ec218d7cfcbe57fb79e180efdd5814417b7c08f5922e4bd80c6b029fe3b025b",
+     "parameters": {
+      "Bamboo_OD": 82.99898331862717,
+      "Bamboo_Wall_Thickness": 12.579544029403024,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 43016,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 9759
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.35925254119572253,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06539447953840449,
+       "max_stress_mpa": 5.224047134822486
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/pilot-20261113-111544-979b/variants/3ec218d7cfcbe57f/run/result.json",
+     "run_id": 1,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 60.18763940899953
+    }
+   ]
+  },
+  {
+   "path": "pilot-20261113-162042-0acb",
+   "rows": [
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 4.0
+     },
+     "param_hash": "3ec218d7cfcbe57fb79e180efdd5814417b7c08f5922e4bd80c6b029fe3b025b",
+     "parameters": {
+      "Bamboo_OD": 82.99898331862717,
+      "Bamboo_Wall_Thickness": 12.579544029403024,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 43016,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 9759
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.35925254119572253,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.06539447953840449,
+       "max_stress_mpa": 5.224047134822486
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/pilot-20261113-162042-0acb/variants/3ec218d7cfcbe57f/run/result.json",
+     "run_id": 1,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 61.37592178400155
+    }
+   ]
+  },
+  {
+   "path": "pilot-20261114-010156-33e9",
+   "rows": [
+    {
+     "attempt": 1,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 3.0
+     },
+     "param_hash": "3ec218d7cfcbe57fb79e180efdd5814417b7c08f5922e4bd80c6b029fe3b025b",
+     "parameters": {
+      "Bamboo_OD": 82.99898331862717,
+      "Bamboo_Wall_Thickness": 12.579544029403024,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 96168,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 20434
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.35925254119572253,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.08645482651152225,
+       "max_stress_mpa": 5.5015077501935155
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/pilot-20261114-010156-33e9/variants/3ec218d7cfcbe57f/run/result.json",
+     "run_id": 1,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 152.46464299199943
+    }
+   ]
+  },
+  {
+   "path": ".",
+   "rows": []
+  },
+  {
+   "path": "verify",
+   "rows": [
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 5.333
+     },
+     "param_hash": "d6889380a7cd27e98e0caf9d273579e28699a61395320198b6de44c7dd4c0fb1",
+     "parameters": {
+      "Bamboo_OD": 46.14504038858181,
+      "Bamboo_Wall_Thickness": 6.431706325661187,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 6449,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 1966
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.11145086343405188,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.3792459421929813,
+       "max_stress_mpa": 20.158206265787218
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/verify/variants/d6889380a7cd27e9/run/result.json",
+     "run_id": 1,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 5.7373740673065186
+    },
+    {
+     "attempt": 0,
+     "failure_code": "UNKNOWN",
+     "job_mesh": {
+      "order": 1,
+      "size": 1.667
+     },
+     "param_hash": "57c26077835c994409708246543f02790b9b2a5deec5caaa3874311c281d58f7",
+     "parameters": {
+      "Bamboo_OD": 81.61610486861254,
+      "Bamboo_Wall_Thickness": 8.343537782288902,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "error": {
+       "type": "RuntimeError"
+      },
+      "failure_code": "UNKNOWN",
+      "results": {},
+      "status": "failed"
+     },
+     "result_path": "{workdir}/verify/variants/57c26077835c9944/run/result.json",
+     "run_id": 2,
+     "status": "failed",
+     "variant_dir": true,
+     "wall_time": 363.95656418800354
+    },
+    {
+     "attempt": 0,
+     "failure_code": null,
+     "job_mesh": {
+      "order": 1,
+      "size": 2.0
+     },
+     "param_hash": "53876f5c945bad389bbb6b8257c250d87aae89c129b8f8df5d18d1f6bf08caaf",
+     "parameters": {
+      "Bamboo_OD": 51.844611143002155,
+      "Bamboo_Wall_Thickness": 7.5439563664875955,
+      "FuzzyTolerance": null,
+      "Length": null,
+      "Pad001.FuzzyTolerance": null,
+      "Pad001.Length": null
+     },
+     "result": {
+      "fallback_reason": "",
+      "mesh": {
+       "elements": 126491,
+       "fallback_reason": "",
+       "mesh_order": 1,
+       "nodes": 26939
+      },
+      "mesh_order": 1,
+      "results": {
+       "mass_kg": 0.14042353481181158,
+       "mass_source": "cad",
+       "max_displacement_mm": 0.3154179914057889,
+       "max_stress_mpa": 20.49166468130555
+      },
+      "status": "ok"
+     },
+     "result_path": "{workdir}/verify/variants/53876f5c945bad38/run/result.json",
+     "run_id": 3,
+     "status": "done",
+     "variant_dir": true,
+     "wall_time": 194.9879414149982
+    }
+   ]
+  }
+ ]
+}

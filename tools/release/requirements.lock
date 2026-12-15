@@ -1,0 +1,4 @@
+# Host-side tooling only. The FreeCAD workbench and any worker that imports
+# FreeCAD run in FreeCAD's embedded interpreter and never use this venv.
+# Pinned for Python 3.11 and 3.12 (manylinux wheels exist for both).
+numpy==1.26.4

@@ -1,0 +1,7 @@
+{
+  "bolt_force": 0.1,
+  "deflection": 0.02,
+  "kt": 0.1,
+  "reaction": 0.005,
+  "stress": 0.05
+}

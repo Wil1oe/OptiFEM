@@ -1,0 +1,4 @@
+# optifem-units: stress=MPa density=kg/m3
+name,E,nu,density,yield,tensile,compressive
+Aluminum 6061-T6 Wrought Alloy (Marine General Purpose),68900,0.33,2700,276,310,276
+Bamboo_Moso,12000,0.30,630,45,58.5,45

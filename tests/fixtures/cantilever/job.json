@@ -1,0 +1,64 @@
+{
+  "boundaries": [
+    {
+      "dof": [
+        1,
+        2,
+        3
+      ],
+      "node_set": "FIXED"
+    }
+  ],
+  "document": "model.FCStd",
+  "expected": {
+    "max_displacement_mm": 1.063,
+    "max_stress_mpa": 167.5
+  },
+  "geometry": {
+    "solid_count": 1
+  },
+  "id": "cantilever",
+  "loads": [
+    {
+      "dof": 3,
+      "magnitude": -500,
+      "node_set": "LOAD",
+      "total": true
+    }
+  ],
+  "material": {
+    "E": 210000,
+    "density": 7.85e-09,
+    "name": "Steel",
+    "nu": 0.3
+  },
+  "mesh": {
+    "gmsh": "gmsh",
+    "order": 2,
+    "size": 0.6
+  },
+  "node_sets": {
+    "FIXED": {
+      "box": {
+        "x": [
+          0,
+          1
+        ]
+      }
+    },
+    "LOAD": {
+      "box": {
+        "x": [
+          199,
+          200.1
+        ]
+      }
+    }
+  },
+  "parameters": [],
+  "reaction_node_set": "FIXED",
+  "result": "result.json",
+  "workdir": "run",
+  "stress_method": "hotspot",
+  "stress_top_n": 100
+}

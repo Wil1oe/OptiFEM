@@ -1,0 +1,148 @@
+{
+  "schema": "optifem/study/v1",
+  "name": "study_tube_plug",
+  "base_document": "model.FCStd",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa",
+    "mass": "kg"
+  },
+  "parameters": [
+    {
+      "id": "Tube_Height",
+      "label": "Tube height",
+      "type": "continuous",
+      "min": 60,
+      "max": 60.4,
+      "unit": "mm",
+      "active": true,
+      "binding": {
+        "kind": "property",
+        "object": "Outer",
+        "property": "Height"
+      }
+    }
+  ],
+  "couplings": [],
+  "parts": [
+    {
+      "name": "Tube",
+      "role": "structure",
+      "material": "Aluminum 6061-T6 Wrought Alloy (Marine General Purpose)",
+      "mesh": {
+        "size": 6,
+        "order": 1
+      }
+    },
+    {
+      "name": "Plug",
+      "role": "plug",
+      "material": "Aluminum 6061-T6 Wrought Alloy (Marine General Purpose)",
+      "mesh": {
+        "size": 6,
+        "order": 1
+      }
+    }
+  ],
+  "materials_file": "materials-combined-isotropic.csv",
+  "loads": [
+    {
+      "id": "FIX1",
+      "name": "plug base",
+      "type": "fixed",
+      "target": {
+        "kind": "box",
+        "part": "Plug",
+        "box": {
+          "x": [
+            -15,
+            15
+          ],
+          "y": [
+            -15,
+            15
+          ],
+          "z": [
+            -0.5,
+            0.5
+          ]
+        }
+      },
+      "dof": [
+        "ux",
+        "uy",
+        "uz"
+      ],
+      "value": 0
+    },
+    {
+      "id": "LC1",
+      "name": "tip",
+      "type": "force",
+      "target": {
+        "kind": "box",
+        "part": "Tube",
+        "box": {
+          "x": [
+            -15,
+            15
+          ],
+          "y": [
+            -15,
+            15
+          ],
+          "z": [
+            59.5,
+            60.5
+          ]
+        }
+      },
+      "magnitude": -500,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "dof": 1,
+      "total": true
+    }
+  ],
+  "contacts": {
+    "accepted": [
+      "Tube|Plug"
+    ],
+    "pairs": [
+      {
+        "a": "Tube",
+        "b": "Plug",
+        "face_a": "",
+        "face_b": "",
+        "confidence": 0.95,
+        "friction": 0.2,
+        "type": "contact"
+      }
+    ],
+    "overrides": []
+  },
+  "bolts": [],
+  "constraints": [],
+  "objective": {},
+  "solver": {
+    "timeout_s": 900
+  },
+  "optimization": {},
+  "output": {},
+  "material": {
+    "name": "Aluminum 6061-T6 Wrought Alloy (Marine General Purpose)",
+    "E": 68900,
+    "nu": 0.33,
+    "density": 2.7e-9
+  },
+  "mesh": {
+    "size": 6,
+    "order": 1
+  },
+  "node_sets": {},
+  "expected": {}
+}

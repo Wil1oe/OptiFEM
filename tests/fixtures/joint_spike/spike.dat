@@ -1,0 +1,90 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ forces (fx,fy,fz) for set PRET and time  0.1000000E+01
+
+   1000000 -1.018028E+05  0.000000E+00  0.000000E+00
+
+
+
+ statistics for surface set BOLT_CUT and time  0.1000000E+01
+
+   total surface force (fx,fy,fz) and moment about the origin(mx,my,mz)
+
+    2.241447E+05  1.227943E+05  1.961960E+04  5.607108E+04 -8.465208E+04 -3.458517E+04
+
+   center of gravity and mean normal
+
+   -2.775558E-17  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  1.000000E+00
+
+   moment about the center of gravity(mx,my,mz)
+
+    5.607108E+04 -8.465208E+04 -3.458517E+04
+
+   area, normal force (+ = tension), shear force (size), torque and bending moment (size)
+
+    4.000000E+00  1.961960E+04  2.555763E+05 -3.458517E+04  1.015379E+05
+
+                        S T E P       2
+
+
+                                INCREMENT     1
+
+
+ forces (fx,fy,fz) for set PRET and time  0.2000000E+01
+
+   1000000 -1.018028E+05  0.000000E+00  0.000000E+00
+
+
+
+ statistics for surface set BOLT_CUT and time  0.2000000E+01
+
+   total surface force (fx,fy,fz) and moment about the origin(mx,my,mz)
+
+    2.241447E+05  1.227943E+05  1.961960E+04  5.607108E+04 -8.465208E+04 -3.458517E+04
+
+   center of gravity and mean normal
+
+   -2.775558E-17  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  1.000000E+00
+
+   moment about the center of gravity(mx,my,mz)
+
+    5.607108E+04 -8.465208E+04 -3.458517E+04
+
+   area, normal force (+ = tension), shear force (size), torque and bending moment (size)
+
+    4.000000E+00  1.961960E+04  2.555763E+05 -3.458517E+04  1.015379E+05
+
+                        S T E P       3
+
+
+                                INCREMENT     1
+
+
+ forces (fx,fy,fz) for set PRET and time  0.3000000E+01
+
+   1000000  5.831358E+04  0.000000E+00  0.000000E+00
+
+
+
+ statistics for surface set BOLT_CUT and time  0.3000000E+01
+
+   total surface force (fx,fy,fz) and moment about the origin(mx,my,mz)
+
+   -8.746557E+04 -8.858541E+04  2.344297E+04 -3.732645E+04  3.847120E+04 -3.159954E+03
+
+   center of gravity and mean normal
+
+   -2.775558E-17  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  1.000000E+00
+
+   moment about the center of gravity(mx,my,mz)
+
+   -3.732645E+04  3.847120E+04 -3.159954E+03
+
+   area, normal force (+ = tension), shear force (size), torque and bending moment (size)
+
+    4.000000E+00  2.344297E+04  1.244894E+05 -3.159954E+03  5.360315E+04

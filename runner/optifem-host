@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# Host-side interpreter selector for OptiFEM tooling.
+#
+# This wrapper is for HOST tools only (compile_latex.py, analysis/release
+# helpers, tests). The FreeCAD workbench and any worker that imports FreeCAD
+# must run in FreeCAD's embedded Python and never through this wrapper.
+set -u
+ROOT="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+
+APPDATA="${APPDATA:-}"
+if [ -z "$APPDATA" ]; then
+  for candidate in freecad.cmd freecadcmd FreeCADCmd; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      APPDATA="$("$candidate" -c "import FreeCAD; print(FreeCAD.getUserAppDataDir())" 2>/dev/null | grep '^/' | tail -n 1)"
+      [ -n "$APPDATA" ] && break
+    fi
+  done
+fi
+if [ -z "$APPDATA" ]; then
+  for candidate in "$HOME/snap/freecad/common" \
+                   "$HOME/snap/freecad/current/.local/share/FreeCAD" \
+                   "$HOME/.local/share/FreeCAD" \
+                   "$HOME/Library/Application Support/FreeCAD"; do
+    [ -d "$candidate" ] && { APPDATA="$candidate"; break; }
+  done
+fi
+
+if [ "${1:-}" = "--status" ]; then
+  python3 - "$APPDATA" <<'PY_STATUS'
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+appdata = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] else None
+host = appdata / "OptiFEM" if appdata else None
+venv = host / "venv" / "bin" / "python" if host else None
+recorded = {}
+if host and (host / "venv-status.json").is_file():
+    try:
+        recorded = json.loads((host / "venv-status.json").read_text())
+    except Exception:
+        recorded = {}
+
+
+def version(path):
+    try:
+        out = subprocess.run([str(path), "-c", "import sys;print(sys.version.split()[0])"],
+                             capture_output=True, text=True, timeout=20)
+    except Exception:
+        return None
+    return out.stdout.strip() if out.returncode == 0 else None
+
+
+def numpy_ok(path):
+    try:
+        return subprocess.run([str(path), "-c", "import numpy"], capture_output=True,
+                              timeout=30).returncode == 0
+    except Exception:
+        return False
+
+
+system = "python3"
+venv_present = bool(venv and venv.is_file() and version(venv))
+if venv_present:
+    interpreter, source = str(venv), "venv"
+else:
+    interpreter, source = system, "system"
+payload = {
+    "interpreter": interpreter,
+    "version": version(interpreter) if interpreter == system else version(venv),
+    "source": source,
+    "venv": "present" if venv_present else "skipped",
+    "venv_reason": recorded.get("reason", "") if not venv_present else "",
+    "numpy": ("venv" if venv_present and numpy_ok(venv)
+              else "system" if numpy_ok(system) else "missing"),
+}
+if payload["numpy"] == "missing":
+    payload["fix"] = ("install python3-numpy, or create the venv with a 3.11/3.12 "
+                      "interpreter (bash install.sh --venv)")
+print(json.dumps(payload, indent=2))
+PY_STATUS
+  exit $?
+fi
+
+if [ -n "$APPDATA" ] && [ -x "$APPDATA/OptiFEM/venv/bin/python" ]; then
+  if "$APPDATA/OptiFEM/venv/bin/python" -c "import sys" >/dev/null 2>&1; then
+    exec "$APPDATA/OptiFEM/venv/bin/python" "$@"
+  fi
+fi
+for py in python3 python; do
+  if command -v "$py" >/dev/null 2>&1; then
+    exec "$py" "$@"
+  fi
+done
+echo "optifem-host: no host python found (expected python3, or install the venv)" >&2
+exit 3
