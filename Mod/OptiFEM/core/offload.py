@@ -1320,6 +1320,25 @@ def _first_toolchain(work):
     return None
 
 
+def manifest_image(state_image, job):
+    """The manifest's image block, naming the image actually used (T-258, G-144).
+
+    The runner records versions.json of the toolchain folder, written when the
+    toolchain was built, so it named the image current then (0.2.0), not the
+    image of this job. The authoritative tag is job.json's runner_image. The
+    toolchain's own versions stay under toolchain_versions.
+    """
+    image = dict(state_image or {})
+    used = (job or {}).get("runner_image") or image.get("tag")
+    toolchain_versions = image.pop("versions", None)
+    if used:
+        image["tag"] = used
+        image["versions"] = {"image": used}
+    if toolchain_versions is not None:
+        image["toolchain_versions"] = toolchain_versions
+    return image
+
+
 def write_results(job_dir, state, full=False, study=None, remote=None,
                   run_study=None, now=None):
     """Write <job_dir>/optifem-results-<token>.zip for a completed, stopped or
@@ -1396,7 +1415,7 @@ def write_results(job_dir, state, full=False, study=None, remote=None,
                             "wall_s": state.get("wall_s")},
                 "peak_rss_bytes": peak_rss,
                 "resource_plan": state.get("resource_plan"),
-                "toolchain": toolchain, "image": state.get("image"),
+                "toolchain": toolchain, "image": manifest_image(state.get("image"), job),
                 # T-254: where it ran: 'docker' (SSH/Docker) or 'slurm
                 # (single|array)' with the Slurm job ids and nodes.
                 "runner": state.get("runner") or "docker",

@@ -16,10 +16,9 @@ left. They come from the project tracker.
 
 ## Known bugs
 
-| Bug | Effect |
-| --- | --- |
-| Report margin chart | The "constraint margins" figure in the report plots wrong values (the displacement margin is far too large). The tables and `results.csv` are correct. |
-| Integer parameters without a step | An integer parameter saved from the GUI has no step, and sampling then stops with "list index out of range". Workaround: add `"step": 1` to that parameter in `study.json` (the sample study does this). |
-| Weight loads | A weight load entered in kg is applied as that many newtons, not multiplied by g (5 kg gives 5 N instead of 49 N). Workaround: use a force load of mass × 9.81 N. |
-| Offload result manifest | A result fetched from an offload host can name the wrong runner image version. Cosmetic; the results are not affected. |
+None open. Four bugs found in December 2026 are fixed, each with a regression test:
 
+- Weight loads entered in kg are now converted to newtons (× 9.81). Studies with a weight load get a new result signature, so old results are re-solved rather than reused.
+- An integer parameter without a step now samples every whole number from min to max.
+- The report's constraint-margin figure now shows each margin as a fraction of its limit.
+- An offload result's manifest now names the runner image the job actually used.

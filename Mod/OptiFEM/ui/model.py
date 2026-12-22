@@ -48,7 +48,7 @@ def normalize_dof(names):
         if index not in ordered:
             ordered.append(index)
     return tuple(DOF_NAMES[index] for index in sorted(ordered))
-GRAVITY = 9.81
+from ..core.deck import GRAVITY  # noqa: E402  (shared constant, T-258)
 
 
 class UiError(ValueError):

@@ -1,5 +1,6 @@
 """Parameter-space building, LHS sampling, decoding, and validation."""
 
+import math
 import random
 from dataclasses import dataclass, field
 
@@ -41,6 +42,12 @@ def _discrete_values(variable):
     low = variable.get("min")
     high = variable.get("max")
     step = variable.get("step")
+    if (variable.get("type") == "integer" and step is None
+            and _is_number(low) and _is_number(high)):
+        # T-258 (G-146): the GUI saves an integer as min/max only; step is 1.
+        first = int(math.ceil(float(low)))
+        last = int(math.floor(float(high)))
+        return list(range(first, last + 1))
     if _is_number(low) and _is_number(high) and _is_number(step) and step > 0:
         count = int(round((float(high) - float(low)) / float(step)))
         return [float(low) + index * float(step) for index in range(count + 1)]

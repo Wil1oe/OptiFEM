@@ -521,6 +521,22 @@ def _dof_numbers(spec):
     return sorted(set(numbers))
 
 
+GRAVITY = 9.81  # m/s^2: one shared constant (T-258, G-147); ui/model.py imports it.
+
+
+def load_force_N(load):
+    """Force magnitude of a load in newtons (T-258, G-147).
+
+    A "weight" load carries a mass in kg and becomes mass x GRAVITY newtons
+    here, the one place a load turns into *CLOAD values; every other type is
+    already a force in N and is returned unchanged.
+    """
+    magnitude = float(load.get("magnitude", 0.0))
+    if str(load.get("type", "")).lower() == "weight":
+        magnitude *= GRAVITY
+    return magnitude
+
+
 def _load_components(load, node_set):
     """(dof, factor) pairs for a load; a direction vector sets the DOF itself.
 
@@ -572,7 +588,7 @@ def _write_step(lines, mesh, step, outputs, pretensions, beam_bolt=None, split_b
         nodes = sorted(mesh.node_sets[node_set])
         if not nodes:
             raise DeckError("load node set is empty: %s" % node_set)
-        magnitude = float(load.get("magnitude", 0.0))
+        magnitude = load_force_N(load)
         if load.get("total", True):
             magnitude /= len(nodes)
         for dof, factor in _load_components(load, node_set):

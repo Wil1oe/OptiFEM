@@ -84,7 +84,7 @@ See [RUN.md](RUN.md) for the full manual: the GUI, the CLI, mesh convergence, of
 
 ## Status and roadmap
 
-The whole pipeline works end to end and was used for the case study above. What is still left (Slurm on a real cluster, an orthotropic failure criterion, multi-bolt joints, four known bugs) is listed in [ROADMAP.md](ROADMAP.md).
+The whole pipeline works end to end and was used for the case study above. What is still left (a run on a real Slurm cluster, an orthotropic failure criterion, multi-bolt joints) is listed in [ROADMAP.md](ROADMAP.md).
 
 ## Tests
 

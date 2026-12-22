@@ -540,7 +540,7 @@ def _zero_result(results, job):
     """
     loads = [load for load in (job.get("loads") or [])
              if str(load.get("type", "")).lower()
-             in ("force", "pressure", "traction", "moment", "bolt")]
+             in ("force", "weight", "pressure", "traction", "moment", "bolt")]
     if not loads:
         return False
     magnitude = 0.0

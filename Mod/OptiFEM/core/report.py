@@ -843,6 +843,71 @@ def projection_plane(points):
             "name": "%s-%s" % ("XYZ"[horizontal], "XYZ"[vertical])}
 
 
+def _report_limits(data):
+    """Study limits for the margin figure: the study's optimization.limits,
+    then the limits optimization.json recorded (T-258, G-145)."""
+    study = data.get("study") or {}
+    limits = dict(((study.get("optimization") or {}).get("limits")) or {})
+    recorded = (data.get("optimization") or {}).get("constraints") or {}
+    for key in ("max_displacement_mm", "max_stress_mpa"):
+        if limits.get(key) is None and recorded.get(key) is not None:
+            limits[key] = recorded[key]
+    return limits
+
+
+def _number(value):
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and value == value)
+
+
+def constraint_margin_fractions(chosen, limits):
+    """[(label, fraction or None)], omitted labels (T-258, G-145).
+
+    Each fraction is 1 - value/limit (positive = inside the limit): the
+    chosen point's margin divided by its limit. Displacement uses
+    limits.max_displacement_mm. Stress uses the limit actually applied: the
+    governing part's limit and utilisation recorded on the chosen point
+    (per_part_fos), otherwise limits.max_stress_mpa. A missing limit gives
+    None (the bar is left out) and the label is listed as omitted.
+    """
+    chosen = chosen or {}
+    limits = limits or {}
+    disp = None
+    limit = limits.get("max_displacement_mm")
+    if _number(limit) and limit > 0:
+        if _number(chosen.get("margin_disp_mm")):
+            disp = chosen["margin_disp_mm"] / float(limit)
+        elif _number(chosen.get("max_displacement_mm")):
+            disp = 1.0 - chosen["max_displacement_mm"] / float(limit)
+    stress = None
+    if _number(chosen.get("stress_limit_mpa")) and chosen["stress_limit_mpa"] > 0:
+        if _number(chosen.get("stress_utilisation")):
+            stress = 1.0 - chosen["stress_utilisation"]
+        elif _number(chosen.get("stress_mpa")):
+            stress = 1.0 - chosen["stress_mpa"] / float(chosen["stress_limit_mpa"])
+    else:
+        limit = limits.get("max_stress_mpa")
+        if _number(limit) and limit > 0:
+            if _number(chosen.get("margin_stress_mpa")):
+                stress = chosen["margin_stress_mpa"] / float(limit)
+            elif _number(chosen.get("max_stress_mpa")):
+                stress = 1.0 - chosen["max_stress_mpa"] / float(limit)
+    rows = [("displacement", disp), ("stress", stress)]
+    return rows, [name for name, value in rows if value is None]
+
+
+def _margin_fraction_text(chosen, data):
+    """The figure's numbers in words, so the table text and figure agree."""
+    fractions, omitted = constraint_margin_fractions(chosen, _report_limits(data))
+    shown = ["%s %.3g" % (name, value) for name, value in fractions
+             if value is not None]
+    text = ("Margin as a fraction of each limit (1 - value/limit, positive = "
+            "inside the limit): %s." % (", ".join(shown) or "none available"))
+    if omitted:
+        text += " Not shown (no limit available): %s." % ", ".join(omitted)
+    return text
+
+
 def make_figures(data, out_dir):
     import matplotlib
     matplotlib.use("Agg")
@@ -903,12 +968,15 @@ def make_figures(data, out_dir):
     chosen = data["optimization"].get("chosen") or {}
     if chosen:
         fig, axis = plt.subplots(figsize=(5.2, 2.8), dpi=150)
-        labels = ["displacement", "stress"]
-        margins = [(chosen.get("margin_disp_mm") or 0.0) / 4.0e-5,
-                   (chosen.get("margin_stress_mpa") or 0.0) / 1.0]
-        axis.barh(labels, margins, color=["#2ca02c", "#1f77b4"])
+        fractions, omitted = constraint_margin_fractions(
+            chosen, _report_limits(data))
+        labels = [name for name, value in fractions if value is not None]
+        margins = [value for name, value in fractions if value is not None]
+        axis.barh(labels, margins, color=["#2ca02c", "#1f77b4"][:len(labels)])
         axis.axvline(0, color="black", linewidth=0.8)
-        axis.set_xlabel("normalized margin (limit fraction)")
+        axis.set_xlabel("margin as a fraction of the limit (1 - value/limit; > 0 inside)"
+                        + ("\nnot shown (no limit): " + ", ".join(omitted) if omitted else ""),
+                        fontsize=7)
         axis.set_title("Chosen optimum constraint margins")
         for i, value in enumerate(margins):
             axis.text(value, i, " %.3f" % value, va="center")
@@ -1157,7 +1225,8 @@ def build_report_model(data, figures):
                  chosen.get("max_stress_mpa", 0.0), chosen.get("max_displacement_mm", 0.0),
                  chosen.get("feasible", False))),
             "Margins: displacement %.6g mm, stress %.6g MPa." % (
-                chosen.get("margin_disp_mm", 0.0), chosen.get("margin_stress_mpa") or 0.0)],
+                chosen.get("margin_disp_mm", 0.0), chosen.get("margin_stress_mpa") or 0.0),
+            _margin_fraction_text(chosen, data)],
             "table": {"headers": ["field", "value", "limit", "margin"],
                       "rows": [["displacement", "%.6g mm" % chosen.get("max_displacement_mm", 0.0),
                                 "%s mm" % limits.get("max_displacement_mm", "n/a"),

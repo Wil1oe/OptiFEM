@@ -172,6 +172,11 @@ def _strip_material(row):
             if key not in EXCLUDED_MATERIAL_KEYS}
 
 
+def _has_weight_load(loads):
+    return any(isinstance(item, dict) and str(item.get("type", "")).lower() == "weight"
+               for item in (loads or []))
+
+
 def inputs_payload(job, varied=()):
     """The solve inputs of a worker job, without varied values or paths."""
     job = job or {}
@@ -193,6 +198,10 @@ def inputs_payload(job, varied=()):
             continue
         fixed[str(name)] = {"binding": binding, "value": item.get("value")}
     payload["fixed_parameters"] = fixed
+    if _has_weight_load(job.get("loads")):
+        # T-258 (G-147): weight loads are now kg x g; older results used the
+        # raw kg as newtons and must re-solve. Other studies are unchanged.
+        payload["weight_load_units"] = "kg_x_g"
     payload["held_parameters"] = sorted(str(name) for name in
                                         (job.get("held_parameters") or [])
                                         if name not in varied)
@@ -266,6 +275,8 @@ def inputs_from_study(study):
     study["parameters"] = [item for item in (study.get("parameters") or [])
                            if not (isinstance(item, dict) and
                                    (item.get("id") or item.get("name")) in varied)]
+    if _has_weight_load(study.get("loads")):
+        study["weight_load_units"] = "kg_x_g"
     return canonical(study)
 
 
